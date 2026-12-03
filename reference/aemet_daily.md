@@ -114,96 +114,35 @@ Climatology:
 
 library(dplyr)
 obs <- aemet_daily_clim(c("9434", "3195"))
-#> ! HTTP status 429:
-#>   Se ha alcanzado uno de los límites de uso. Vuelva a intentarlo el próximo
-#>   minuto.
-#> ℹ Retrying.
-#> Waiting 3s for retry backoff ■■■■■■■■■■■                     
-#> Waiting 3s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
-#> Waiting 3s for retry backoff ■■■■■■■■■■■■■■                  
-#> Waiting 3s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
-#> Waiting 16s for retry backoff ■■■                             
-#> Waiting 16s for retry backoff ■■■■■                           
-#> Waiting 16s for retry backoff ■■■■■■■■■■■                     
-#> Waiting 16s for retry backoff ■■■■■■■■■■■■■■■■                
-#> Waiting 16s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■          
-#> Waiting 16s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■    
-#> Waiting 16s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
-#> Waiting 33s for retry backoff ■■                              
-#> Waiting 33s for retry backoff ■■■■■                           
-#> Waiting 33s for retry backoff ■■■■■■■                         
-#> Waiting 33s for retry backoff ■■■■■■■■■■                      
-#> Waiting 33s for retry backoff ■■■■■■■■■■■■■                   
-#> Waiting 33s for retry backoff ■■■■■■■■■■■■■■■■                
-#> Waiting 33s for retry backoff ■■■■■■■■■■■■■■■■■■              
-#> Waiting 33s for retry backoff ■■■■■■■■■■■■■■■■■■■■■           
-#> Waiting 33s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■        
-#> Waiting 33s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■     
-#> Waiting 33s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
-#> Waiting 33s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
-#> Waiting 38s for retry backoff ■■                              
-#> Waiting 38s for retry backoff ■■■■                            
-#> Waiting 38s for retry backoff ■■■■■■■                         
-#> Waiting 38s for retry backoff ■■■■■■■■■                       
-#> Waiting 38s for retry backoff ■■■■■■■■■■■                     
-#> Waiting 38s for retry backoff ■■■■■■■■■■■■■■                  
-#> Waiting 38s for retry backoff ■■■■■■■■■■■■■■■■                
-#> Waiting 38s for retry backoff ■■■■■■■■■■■■■■■■■■              
-#> Waiting 38s for retry backoff ■■■■■■■■■■■■■■■■■■■■■           
-#> Waiting 38s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■         
-#> Waiting 38s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■      
-#> Waiting 38s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■    
-#> Waiting 38s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
-#> Waiting 38s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
-#> ✖ HTTP status 429:
-#>   Se ha alcanzado uno de los límites de uso. Vuelva a intentarlo el próximo
-#>   minuto.
-#> 
-#> ! HTTP status 429:
-#>   Se ha alcanzado uno de los límites de uso. Vuelva a intentarlo el próximo
-#>   minuto.
-#> ℹ Retrying.
-#> Waiting 2s for retry backoff ■■■■■■■■■■■■■■■                 
-#> Waiting 2s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
-#> Waiting 6s for retry backoff ■■■■■■                          
-#> Waiting 6s for retry backoff ■■■■■■■■■■■■■■■■■■■             
-#> Waiting 6s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
-#> Waiting 14s for retry backoff ■■■                             
-#> Waiting 14s for retry backoff ■■■■■■■■                        
-#> Waiting 14s for retry backoff ■■■■■■■■■■■■■■■                 
-#> Waiting 14s for retry backoff ■■■■■■■■■■■■■■■■■■■■■           
-#> Waiting 14s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■    
-#> Waiting 14s for retry backoff ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
-#> 
 glimpse(obs)
-#> Rows: 4
+#> Rows: 8
 #> Columns: 26
-#> $ fecha       <date> 2026-11-19, 2026-11-20, 2026-11-21, 2026-11-22
-#> $ indicativo  <chr> "3195", "3195", "3195", "3195"
-#> $ nombre      <chr> "MADRID, RETIRO", "MADRID, RETIRO", "MADRID, RETIRO", "MA…
-#> $ provincia   <chr> "MADRID", "MADRID", "MADRID", "MADRID"
-#> $ altitud     <dbl> 667, 667, 667, 667
-#> $ tmed        <dbl> 12.0, 11.2, 11.2, 10.1
-#> $ prec        <dbl> 0, 0, 3, 0
-#> $ tmin        <dbl> 9.6, 9.1, 10.2, 6.6
-#> $ horatmin    <time> 23:59:00, 07:20:00, 09:30:00, 23:59:00
-#> $ tmax        <dbl> 14.5, 13.3, 12.1, 13.6
-#> $ horatmax    <time> 00:10:00, 15:00:00, 15:00:00, 13:00:00
-#> $ dir         <dbl> 27, 29, 29, 32
-#> $ velmedia    <dbl> 3.9, 1.7, 1.1, 3.1
-#> $ racha       <dbl> 10.8, 7.5, 5.3, 11.7
-#> $ horaracha   <time> 09:10:00, 01:40:00, 10:50:00, 12:10:00
-#> $ presMax     <dbl> 943.7, 946.8, 945.2, 950.5
-#> $ horaPresMax <chr> "Varias", "11", "00", "24"
-#> $ presMin     <dbl> 931.6, 943.5, 938.9, 939.9
-#> $ horaPresMin <chr> "00", "01", "22", "01"
-#> $ hrMedia     <dbl> 66, 85, 91, 58
-#> $ hrMax       <dbl> 95, 91, 98, 98
-#> $ horaHrMax   <chr> "00:40", "Varias", "22:30", "01:10"
-#> $ hrMin       <dbl> 47, 76, 81, 46
-#> $ horaHrMin   <time> 13:20:00, 14:40:00, 15:30:00, 13:30:00
-#> $ pintMax     <dbl> 0.6, 0.0, 3.0, 0.0
-#> $ horaPIntMax <chr> "Varias", NA, "Varias", NA
+#> $ fecha       <date> 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-29, 2026-11-2…
+#> $ indicativo  <chr> "9434", "9434", "9434", "9434", "3195", "3195", "3195", "3…
+#> $ nombre      <chr> "ZARAGOZA, AEROPUERTO", "ZARAGOZA, AEROPUERTO", "ZARAGOZA,…
+#> $ provincia   <chr> "ZARAGOZA", "ZARAGOZA", "ZARAGOZA", "ZARAGOZA", "MADRID", …
+#> $ altitud     <dbl> 249, 249, 249, 249, 667, 667, 667, 667
+#> $ tmed        <dbl> 11.2, 10.5, 10.0, 8.8, 7.6, 7.3, 7.4, 8.4
+#> $ prec        <dbl> 0, 0, 0, 0, 0, 0, 0, 0
+#> $ tmin        <dbl> 8.2, 4.6, 4.4, 5.3, 3.7, 3.2, 6.5, 6.6
+#> $ horatmin    <time> 23:50:00, 04:50:00, 07:10:00, 02:50:00, 08:00:00, 04:50:00…
+#> $ tmax        <dbl> 14.2, 16.4, 15.6, 12.4, 11.5, 11.4, 8.3, 10.3
+#> $ horatmax    <time> 12:30:00, 14:40:00, 15:20:00, 15:40:00, 13:40:00, 15:00:00…
+#> $ dir         <chr> "31", "30", "30", "30", "02", "17", "08", "08"
+#> $ velmedia    <dbl> 5.0, 5.8, 1.9, 3.9, 1.4, 1.4, 1.4, 1.4
+#> $ racha       <dbl> 12.5, 11.7, 9.4, 9.4, 6.1, 4.7, 4.2, 5.0
+#> $ horaracha   <time> 12:20:00, 13:20:00, 00:20:00, 19:00:00, 20:00:00, 13:10:00…
+#> $ sol         <dbl> 3.2, 9.1, 8.8, 1.1, NA, NA, NA, NA
+#> $ presMax     <dbl> 987.8, 990.7, 994.2, 997.3, 942.6, 944.9, 947.4, 949.5
+#> $ horaPresMax <chr> "10", "24", "Varias", "24", "10", "24", "24", "Varias"
+#> $ presMin     <dbl> 984.9, 987.0, 990.6, 994.0, 939.9, 941.2, 944.7, 946.5
+#> $ horaPresMin <chr> "00", "Varias", "00", "Varias", "15", "02", "Varias", "04"
+#> $ hrMedia     <dbl> 59, 69, 80, 84, 72, 79, 93, 88
+#> $ hrMax       <dbl> 71, 83, 97, 97, 93, 98, 99, 96
+#> $ horaHrMax   <chr> "Varias", "21:50", "07:50", "04:00", "08:00", "Varias", "0…
+#> $ hrMin       <dbl> 47, 59, 60, 73, 49, 63, 90, 78
+#> $ horaHrMin   <time> 12:30:00, 14:00:00, 15:10:00, 16:30:00, 15:10:00, 13:10:0…
+#> $ pintMax     <dbl> 0, 0, 0, 0, 0, 0, 0, 0
 
 # Metadata.
 meta <- aemet_daily_clim(c("9434", "3195"), extract_metadata = TRUE)

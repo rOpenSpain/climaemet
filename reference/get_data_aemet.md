@@ -100,10 +100,10 @@ cat(plain)
 #> PREDICCIÓN GENERAL PARA ESPAÑA 
 
 
-#> DÍA 10 DE NOVIEMBRE DE 2026 A LAS 09:47 HORA OFICIAL
+#> DÍA 30 DE NOVIEMBRE DE 2026 A LAS 11:27 HORA OFICIAL
 
 
-#> PREDICCIÓN VÁLIDA PARA EL MARTES 10
+#> PREDICCIÓN VÁLIDA PARA EL LUNES 30
 
 
 #> 
@@ -112,22 +112,10 @@ cat(plain)
 #> A.- FENÓMENOS SIGNIFICATIVOS
 
 
-#> Precipitaciones fuertes y persistentes en Galicia, el macizo
+#> Nieblas matinales con probabilidad de ser densas y extensas en
 
 
-#> Galaico-Leonés, Sistema Central, Extremadura y suroeste de
-
-
-#> Castilla y León, sin descartarse en Andalucía occidental. Rachas
-
-
-#> muy fuertes de viento del sur en los litorales atlánticos
-
-
-#> gallegos y montañas del norte peninsular y en Canarias al final
-
-
-#> del día.
+#> zonas de ambas mesetas y del interior de Galicia.
 
 
 #> 
@@ -136,103 +124,112 @@ cat(plain)
 #> B.- PREDICCIÓN
 
 
-#> Los frentes de la borrasca Bruna seguirán dejando una situación
+#> Se prevé una jornada estable en la Península bajo la influencia
 
 
-#> de inestabilidad en la mitad occidental peninsular. Así,
+#> de las altas presiones. No obstante, a primeras horas
 
 
-#> predominarán los cielos nubosos o cubiertos y precipitaciones con
+#> predominarán los cielos nubosos o cubiertos con nubosidad baja,
 
 
-#> alguna tormenta aislada en la vertiente atlántica, más
+#> dejando brumas y nieblas matinales en amplias zonas, donde es
 
 
-#> abundantes e intensas en el oeste y sur de Galicia, el macizo
+#> probable que sean densas y más extensas en regiones de ambas
 
 
-#> Galaico-Leonés, el Sistema Central, Extremadura y sudoeste de
+#> mesetas e interior de Lugo. A lo largo del día tenderán a
 
 
-#> Castilla y León. En menor medida, aunque sin descartar que sean
+#> levantar para quedar poco nuboso o con intervalos de nubes altas,
 
 
-#> fuertes o persistentes, son probables las lluvias en Andalucía
+#> cubriéndose nuevamente al final en el noroeste. No se prevén
 
 
-#> occidental, el Cantábrico, las mesetas, La Rioja, Navarra y los
+#> precipitaciones salvo en los litorales de la fachada oriental
 
 
-#> Pirineos. En Baleares y el este peninsular, se esperan nubes altas
+#> donde, al igual que en Baleares, predominarán los intervalos
 
 
-#> sin precipitaciones. En Canarias, intervalos nubosos, con posibles
+#> nubosos con probables chubascos ocasionales, pudiendo ser más
 
 
-#> precipitaciones, sin descartar que localmente sean moderadas en
+#> frecuentes e intensos en el entorno del cabo de la Nao. En
 
 
-#> puntos de las islas de mayor relieve.
+#> Canarias, intervalos nubosos en interiores y vertientes norte de
 
 
-#> 
+#> las islas de mayor relieve con probables precipitaciones
 
 
-#> Son probables las brumas y las nieblas matinales en interiores del
+#> ocasionales y en general poco nuboso en el resto, con presencia de
 
 
-#> tercio este peninsular, el valle del Ebro y los entornos de
-
-
-#> montaña. Además, se esperan brumas asociadas a los frentes, que
-
-
-#> serán más densas y persistentes en zonas altas de montaña.
+#> calima ligera.
 
 
 #> 
 
 
-#> Las temperaturas máximas ascenderán en el tercio nordeste;
+#> Las temperaturas máximas aumentarán en el Cantábrico,
 
 
-#> descenderán en Galicia, la meseta sur y Canarias y se mantendrán
+#> manteniéndose en general con pocos cambios en el resto del país.
 
 
-#> sin cambios en el resto. Las mínimas no presentarán grandes
+#> No obstante, la variación en la distribución de las nieblas
 
 
-#> variaciones, aunque predominarán los descensos ligeros en
+#> hará que también sean probables los ascensos en el entorno del
 
 
-#> Canarias y el sudeste peninsular. Habrá heladas débiles en los
+#> Tajo y de La Mancha donde se prevén menos abundantes que en
 
 
-#> Pirineos.
+#> fechas previas. Contrariamente, dejará descensos en la meseta
+
+
+#> Norte y en las depresiones del nordeste, donde se prevén más
+
+
+#> abundantes. En las mínimas predominarán los descensos en la
+
+
+#> mitad norte peninsular y los ascensos en Baleares y fachada
+
+
+#> oriental. Heladas débiles en montañas de la mitad norte y del
+
+
+#> sureste peninsular, localmente moderadas en Pirineos y pudiendo
+
+
+#> afectar también al este de las mesetas.
 
 
 #> 
 
 
-#> Se prevé viento moderado de componente sur en la mayor parte de
+#> Soplará moderado el alisio en Canarias, el viento del norte en
 
 
-#> la Península y Baleares, con intervalos fuertes y probables
+#> Baleares y litorales de la fachada oriental amainando y,
 
 
-#> rachas muy fuertes en los litorales gallegos y las montañas del
+#> arreciando, el viento del sur en los de Galicia y el levante en el
 
 
-#> norte. En las regiones mediterráneas y del interior oriental,
+#> Estrecho. Viento flojo variable en el resto, predominando la
 
 
-#> predominará la componente oeste, moderada en los litorales. En
+#> componente sur en el Cantábrico y Galicia y la este en el resto,
 
 
-#> Canarias, el viento será moderado del suroeste con probables
-
-
-#> rachas muy fuertes en las islas montañosas al final del día.
+#> con cierzo al principio en el Ebro.
 
 
 #> 
