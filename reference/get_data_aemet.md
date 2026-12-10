@@ -100,10 +100,10 @@ cat(plain)
 #> PREDICCIÓN GENERAL PARA ESPAÑA 
 
 
-#> DÍA 30 DE NOVIEMBRE DE 2026 A LAS 11:27 HORA OFICIAL
+#> DÍA 06 DE DICIEMBRE DE 2026 A LAS 08:08 HORA OFICIAL
 
 
-#> PREDICCIÓN VÁLIDA PARA EL LUNES 30
+#> PREDICCIÓN VÁLIDA PARA EL DOMINGO 6
 
 
 #> 
@@ -112,10 +112,28 @@ cat(plain)
 #> A.- FENÓMENOS SIGNIFICATIVOS
 
 
-#> Nieblas matinales con probabilidad de ser densas y extensas en
+#> Precipitaciones persistentes y que pueden ser fuertes en el
 
 
-#> zonas de ambas mesetas y del interior de Galicia.
+#> litoral de Valencia y norte de Alicante. En la segunda mitad del
+
+
+#> día, son probables los chubascos fuertes en Málaga y en el área
+
+
+#> del Estrecho, sin descartarse en puntos del litoral de Murcia, sur
+
+
+#> de Alicante y entorno de las Béticas. Nieblas en ambas mesetas y
+
+
+#> el interior de Galicia. Descenso notable (más de 6 grados) de las
+
+
+#> temperaturas máximas en el interior de Valencia y la Ibérica
+
+
+#> sur.
 
 
 #> 
@@ -124,112 +142,109 @@ cat(plain)
 #> B.- PREDICCIÓN
 
 
-#> Se prevé una jornada estable en la Península bajo la influencia
+#> Se prevé que la presencia de una dana provoque un aumento de la
 
 
-#> de las altas presiones. No obstante, a primeras horas
+#> inestabilidad respecto a fechas previas en el tercio este
 
 
-#> predominarán los cielos nubosos o cubiertos con nubosidad baja,
+#> peninsular y en Baleares. Así, se espera predominio de cielos
 
 
-#> dejando brumas y nieblas matinales en amplias zonas, donde es
+#> nubosos o cubiertos en la mitad este peninsular y Baleares y
 
 
-#> probable que sean densas y más extensas en regiones de ambas
+#> precipitaciones que se irán extendiendo de norte a sur a lo largo
 
 
-#> mesetas e interior de Lugo. A lo largo del día tenderán a
+#> del día en todo el tercio este peninsular, Baleares, Ceuta y
 
 
-#> levantar para quedar poco nuboso o con intervalos de nubes altas,
+#> Melilla. En el litoral de Valencia y norte de Alicante podrán ser
 
 
-#> cubriéndose nuevamente al final en el noroeste. No se prevén
+#> persistentes y fuertes y, a partir de mediodía, son probables en
 
 
-#> precipitaciones salvo en los litorales de la fachada oriental
+#> Málaga y en el área del Estrecho, sin descartarse en puntos del
 
 
-#> donde, al igual que en Baleares, predominarán los intervalos
+#> litoral de Murcia, sur de Alicante y entorno de las Béticas. En
 
 
-#> nubosos con probables chubascos ocasionales, pudiendo ser más
+#> cuanto al resto de la Península, salvo por algunas lluvias
 
 
-#> frecuentes e intensos en el entorno del cabo de la Nao. En
+#> débiles en el Cantábrico y Galicia durante las primeras horas,
 
 
-#> Canarias, intervalos nubosos en interiores y vertientes norte de
+#> se espera una jornada estable, con abundante nubosidad baja
 
 
-#> las islas de mayor relieve con probables precipitaciones
+#> matinal, brumas y nieblas en ambas mesetas y el interior de
 
 
-#> ocasionales y en general poco nuboso en el resto, con presencia de
+#> Galicia, y una tendencia a quedar poco nuboso. Se prevén nevadas
 
 
-#> calima ligera.
+#> débiles en montañas del norte y este, con una cota en torno a
 
 
-#> 
+#> 1400/1600 metros en el este y 1600/1900 metros en el norte y
 
 
-#> Las temperaturas máximas aumentarán en el Cantábrico,
+#> sureste. En Canarias, los cielos estarán poco nubosos o con
 
 
-#> manteniéndose en general con pocos cambios en el resto del país.
+#> intervalos de nubes altas, aún con algo de calima, que tenderá a
 
 
-#> No obstante, la variación en la distribución de las nieblas
-
-
-#> hará que también sean probables los ascensos en el entorno del
-
-
-#> Tajo y de La Mancha donde se prevén menos abundantes que en
-
-
-#> fechas previas. Contrariamente, dejará descensos en la meseta
-
-
-#> Norte y en las depresiones del nordeste, donde se prevén más
-
-
-#> abundantes. En las mínimas predominarán los descensos en la
-
-
-#> mitad norte peninsular y los ascensos en Baleares y fachada
-
-
-#> oriental. Heladas débiles en montañas de la mitad norte y del
-
-
-#> sureste peninsular, localmente moderadas en Pirineos y pudiendo
-
-
-#> afectar también al este de las mesetas.
+#> remitir.
 
 
 #> 
 
 
-#> Soplará moderado el alisio en Canarias, el viento del norte en
+#> Se espera que las temperaturas máximas desciendan en la mayor
 
 
-#> Baleares y litorales de la fachada oriental amainando y,
+#> parte de la Península, más acusadamente en la mitad este y de
 
 
-#> arreciando, el viento del sur en los de Galicia y el levante en el
+#> forma notable en el interior de Valencia y la Ibérica sur, y
 
 
-#> Estrecho. Viento flojo variable en el resto, predominando la
+#> suban en las zonas de ambas mesetas y de las depresiones del
 
 
-#> componente sur en el Cantábrico y Galicia y la este en el resto,
+#> nordeste donde las nieblas tengan una menor afectación que en el
 
 
-#> con cierzo al principio en el Ebro.
+#> día previo; pocos cambios en los archipiélagos. Las mínimas
+
+
+#> subirán en el interior y Baleares y bajarán en el resto. Se
+
+
+#> prevén heladas débiles en las montañas de la mitad norte y
+
+
+#> sureste peninsular, la meseta norte y algunos puntos en la sur.
+
+
+#> 
+
+
+#> Predominará el viento del este y nordeste en la mayor parte del
+
+
+#> país, en general flojo en el interior peninsular y moderado en
+
+
+#> los archipiélagos y en los litorales, con posibles intervalos
+
+
+#> fuertes en los de Galicia y en los de la fachada oriental.
 
 
 #> 
