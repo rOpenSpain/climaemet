@@ -32,7 +32,7 @@ Authors:
 
 Other contributors:
 \itemize{
-  \item AEMET (\href{https://ror.org/04kxf1r09}{ROR}) [copyright holder]
+  \item AEMET (ROR: 04kxf1r09, \verb{https://ror.org/04kxf1r09}) [copyright holder]
 }
 
 }

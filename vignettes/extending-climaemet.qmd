@@ -73,51 +73,55 @@ cat("<blockquote>", clean, "</blockquote>", sep = "\n")
 <blockquote>
 AGENCIA ESTATAL DE METEOROLOGÍA
 PREDICCIÓN GENERAL PARA ESPAÑA 
-DÍA 10 DE NOVIEMBRE DE 2026 A LAS 09:47 HORA OFICIAL
-PREDICCIÓN VÁLIDA PARA EL MARTES 10
+DÍA 06 DE DICIEMBRE DE 2026 A LAS 08:08 HORA OFICIAL
+PREDICCIÓN VÁLIDA PARA EL DOMINGO 6
 
 A.- FENÓMENOS SIGNIFICATIVOS
-Precipitaciones fuertes y persistentes en Galicia, el macizo
-Galaico-Leonés, Sistema Central, Extremadura y suroeste de
-Castilla y León, sin descartarse en Andalucía occidental. Rachas
-muy fuertes de viento del sur en los litorales atlánticos
-gallegos y montañas del norte peninsular y en Canarias al final
-del día.
+Precipitaciones persistentes y que pueden ser fuertes en el
+litoral de Valencia y norte de Alicante. En la segunda mitad del
+día, son probables los chubascos fuertes en Málaga y en el área
+del Estrecho, sin descartarse en puntos del litoral de Murcia, sur
+de Alicante y entorno de las Béticas. Nieblas en ambas mesetas y
+el interior de Galicia. Descenso notable (más de 6 grados) de las
+temperaturas máximas en el interior de Valencia y la Ibérica
+sur.
 
 B.- PREDICCIÓN
-Los frentes de la borrasca Bruna seguirán dejando una situación
-de inestabilidad en la mitad occidental peninsular. Así,
-predominarán los cielos nubosos o cubiertos y precipitaciones con
-alguna tormenta aislada en la vertiente atlántica, más
-abundantes e intensas en el oeste y sur de Galicia, el macizo
-Galaico-Leonés, el Sistema Central, Extremadura y sudoeste de
-Castilla y León. En menor medida, aunque sin descartar que sean
-fuertes o persistentes, son probables las lluvias en Andalucía
-occidental, el Cantábrico, las mesetas, La Rioja, Navarra y los
-Pirineos. En Baleares y el este peninsular, se esperan nubes altas
-sin precipitaciones. En Canarias, intervalos nubosos, con posibles
-precipitaciones, sin descartar que localmente sean moderadas en
-puntos de las islas de mayor relieve.
+Se prevé que la presencia de una dana provoque un aumento de la
+inestabilidad respecto a fechas previas en el tercio este
+peninsular y en Baleares. Así, se espera predominio de cielos
+nubosos o cubiertos en la mitad este peninsular y Baleares y
+precipitaciones que se irán extendiendo de norte a sur a lo largo
+del día en todo el tercio este peninsular, Baleares, Ceuta y
+Melilla. En el litoral de Valencia y norte de Alicante podrán ser
+persistentes y fuertes y, a partir de mediodía, son probables en
+Málaga y en el área del Estrecho, sin descartarse en puntos del
+litoral de Murcia, sur de Alicante y entorno de las Béticas. En
+cuanto al resto de la Península, salvo por algunas lluvias
+débiles en el Cantábrico y Galicia durante las primeras horas,
+se espera una jornada estable, con abundante nubosidad baja
+matinal, brumas y nieblas en ambas mesetas y el interior de
+Galicia, y una tendencia a quedar poco nuboso. Se prevén nevadas
+débiles en montañas del norte y este, con una cota en torno a
+1400/1600 metros en el este y 1600/1900 metros en el norte y
+sureste. En Canarias, los cielos estarán poco nubosos o con
+intervalos de nubes altas, aún con algo de calima, que tenderá a
+remitir.
 
-Son probables las brumas y las nieblas matinales en interiores del
-tercio este peninsular, el valle del Ebro y los entornos de
-montaña. Además, se esperan brumas asociadas a los frentes, que
-serán más densas y persistentes en zonas altas de montaña.
+Se espera que las temperaturas máximas desciendan en la mayor
+parte de la Península, más acusadamente en la mitad este y de
+forma notable en el interior de Valencia y la Ibérica sur, y
+suban en las zonas de ambas mesetas y de las depresiones del
+nordeste donde las nieblas tengan una menor afectación que en el
+día previo; pocos cambios en los archipiélagos. Las mínimas
+subirán en el interior y Baleares y bajarán en el resto. Se
+prevén heladas débiles en las montañas de la mitad norte y
+sureste peninsular, la meseta norte y algunos puntos en la sur.
 
-Las temperaturas máximas ascenderán en el tercio nordeste;
-descenderán en Galicia, la meseta sur y Canarias y se mantendrán
-sin cambios en el resto. Las mínimas no presentarán grandes
-variaciones, aunque predominarán los descensos ligeros en
-Canarias y el sudeste peninsular. Habrá heladas débiles en los
-Pirineos.
-
-Se prevé viento moderado de componente sur en la mayor parte de
-la Península y Baleares, con intervalos fuertes y probables
-rachas muy fuertes en los litorales gallegos y las montañas del
-norte. En las regiones mediterráneas y del interior oriental,
-predominará la componente oeste, moderada en los litorales. En
-Canarias, el viento será moderado del suroeste con probables
-rachas muy fuertes en las islas montañosas al final del día.
+Predominará el viento del este y nordeste en la mayor parte del
+país, en general flojo en el interior peninsular y moderado en
+los archipiélagos y en los litorales, con posibles intervalos
+fuertes en los de Galicia y en los de la fachada oriental.
 
 
 </blockquote>
