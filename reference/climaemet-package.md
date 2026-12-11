@@ -33,4 +33,5 @@ Authors:
 
 Other contributors:
 
-- AEMET ([ROR](https://ror.org/04kxf1r09)) \[copyright holder\]
+- AEMET (ROR: 04kxf1r09, `https://ror.org/04kxf1r09`) \[copyright
+  holder\]
