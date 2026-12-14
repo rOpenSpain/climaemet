@@ -85,44 +85,44 @@ palma_b <- aemet_beaches() |>
 
 forecast_b <- aemet_forecast_beaches(palma_b$ID_PLAYA)
 glimpse(forecast_b)
-#> Rows: 8
+#> Rows: 6
 #> Columns: 36
-#> $ elaborado                <dttm> 2026-12-10 23:51:19, 2026-12-10 23:51:19, 20…
-#> $ id                       <chr> "0704001", "0704001", "0704001", "0704001", "…
+#> $ elaborado                <dttm> 2026-12-14 08:51:20, 2026-12-14 08:51:20, 20…
+#> $ id                       <chr> "0704001", "0704001", "0704001", "0704007", "…
 #> $ localidad                <chr> "07040", "07040", "07040", "07040", "07040", …
-#> $ fecha                    <date> 2026-12-10, 2026-12-11, 2026-12-12, 2026-12-…
-#> $ nombre                   <chr> "Cala Major", "Cala Major", "Cala Major", "Ca…
-#> $ estadoCielo_value        <lgl> NA, NA, NA, NA, NA, NA, NA, NA
-#> $ estadoCielo_f1           <int> 100, 110, 110, 110, 110, 100, 110, 100
-#> $ estadoCielo_descripcion1 <chr> "despejado", "nuboso", "nuboso", "nuboso", "n…
-#> $ estadoCielo_f2           <int> 100, 110, 110, 100, 100, 110, 110, 100
-#> $ estadoCielo_descripcion2 <chr> "despejado", "nuboso", "nuboso", "despejado",…
-#> $ viento_value             <lgl> NA, NA, NA, NA, NA, NA, NA, NA
-#> $ viento_f1                <int> 210, 220, 210, 210, 210, 220, 210, 210
-#> $ viento_descripcion1      <chr> "flojo", "moderado", "flojo", "flojo", "flojo…
-#> $ viento_f2                <int> 210, 220, 210, 210, 210, 220, 210, 210
-#> $ viento_descripcion2      <chr> "flojo", "moderado", "flojo", "flojo", "flojo…
-#> $ oleaje_value             <lgl> NA, NA, NA, NA, NA, NA, NA, NA
-#> $ oleaje_f1                <int> 310, 310, 310, 310, 310, 310, 310, 310
+#> $ fecha                    <date> 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-…
+#> $ nombre                   <chr> "Cala Major", "Cala Major", "Cala Major", "Pl…
+#> $ estadoCielo_value        <lgl> NA, NA, NA, NA, NA, NA
+#> $ estadoCielo_f1           <int> 100, 100, 120, 100, 100, 120
+#> $ estadoCielo_descripcion1 <chr> "despejado", "despejado", "muy nuboso", "desp…
+#> $ estadoCielo_f2           <int> 100, 100, 110, 100, 100, 120
+#> $ estadoCielo_descripcion2 <chr> "despejado", "despejado", "nuboso", "despejad…
+#> $ viento_value             <lgl> NA, NA, NA, NA, NA, NA
+#> $ viento_f1                <int> 210, 210, 210, 210, 210, 210
+#> $ viento_descripcion1      <chr> "flojo", "flojo", "flojo", "flojo", "flojo", …
+#> $ viento_f2                <int> 210, 210, 210, 210, 210, 210
+#> $ viento_descripcion2      <chr> "flojo", "flojo", "flojo", "flojo", "flojo", …
+#> $ oleaje_value             <lgl> NA, NA, NA, NA, NA, NA
+#> $ oleaje_f1                <int> 310, 310, 310, 310, 310, 310
 #> $ oleaje_descripcion1      <chr> "débil", "débil", "débil", "débil", "débil", …
-#> $ oleaje_f2                <int> 310, 310, 310, 310, 310, 310, 310, 310
+#> $ oleaje_f2                <int> 310, 310, 310, 310, 310, 310
 #> $ oleaje_descripcion2      <chr> "débil", "débil", "débil", "débil", "débil", …
-#> $ tMaxima_value            <lgl> NA, NA, NA, NA, NA, NA, NA, NA
-#> $ tMaxima_valor1           <int> 17, 18, 17, 17, 17, 18, 17, 18
-#> $ sTermica_value           <lgl> NA, NA, NA, NA, NA, NA, NA, NA
-#> $ sTermica_valor1          <int> 440, 440, 440, 440, 440, 440, 440, 440
-#> $ sTermica_descripcion1    <chr> "fresco", "fresco", "fresco", "fresco", "fres…
-#> $ tAgua_value              <lgl> NA, NA, NA, NA, NA, NA, NA, NA
-#> $ tAgua_valor1             <int> 18, 17, 19, 17, 18, 18, 17, 17
-#> $ uvMax_value              <lgl> NA, NA, NA, NA, NA, NA, NA, NA
-#> $ uvMax_valor1             <int> 2, 1, 2, 1, 2, 1, 2, 1
-#> $ tmaxima_value            <lgl> NA, NA, NA, NA, NA, NA, NA, NA
-#> $ tmaxima_valor1           <int> 17, 18, 17, 17, 17, 18, 17, 18
-#> $ stermica_value           <lgl> NA, NA, NA, NA, NA, NA, NA, NA
-#> $ stermica_valor1          <int> 440, 440, 440, 440, 440, 440, 440, 440
-#> $ stermica_descripcion1    <chr> "fresco", "fresco", "fresco", "fresco", "fres…
-#> $ tagua_value              <lgl> NA, NA, NA, NA, NA, NA, NA, NA
-#> $ tagua_valor1             <int> 18, 17, 19, 17, 18, 18, 17, 17
+#> $ tMaxima_value            <lgl> NA, NA, NA, NA, NA, NA
+#> $ tMaxima_valor1           <int> 18, 19, 19, 18, 19, 19
+#> $ sTermica_value           <lgl> NA, NA, NA, NA, NA, NA
+#> $ sTermica_valor1          <int> 440, 450, 440, 440, 450, 450
+#> $ sTermica_descripcion1    <chr> "fresco", "suave", "fresco", "fresco", "suave…
+#> $ tAgua_value              <lgl> NA, NA, NA, NA, NA, NA
+#> $ tAgua_valor1             <int> 17, 18, 19, 17, 17, 17
+#> $ uvMax_value              <lgl> NA, NA, NA, NA, NA, NA
+#> $ uvMax_valor1             <int> 1, 1, 1, 1, 1, 1
+#> $ tmaxima_value            <lgl> NA, NA, NA, NA, NA, NA
+#> $ tmaxima_valor1           <int> 18, 19, 19, 18, 19, 19
+#> $ stermica_value           <lgl> NA, NA, NA, NA, NA, NA
+#> $ stermica_valor1          <int> 440, 450, 440, 440, 450, 450
+#> $ stermica_descripcion1    <chr> "fresco", "suave", "fresco", "fresco", "suave…
+#> $ tagua_value              <lgl> NA, NA, NA, NA, NA, NA
+#> $ tagua_valor1             <int> 17, 18, 19, 17, 17, 17
 
 ggplot(forecast_b) +
   geom_line(aes(fecha, tagua_valor1, color = nombre)) +
