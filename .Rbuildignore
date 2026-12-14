@@ -63,6 +63,8 @@
 ^tests/testthat/backup_keys$
 ^\.quarto-pub$
 ^AGENTS\.md$
+^[.]agents($|/)
+^skills-lock[.]json$
 ^revdep/
 ^pkgdown/
 ^data-raw/
