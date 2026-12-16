@@ -111,14 +111,11 @@ daily <- aemet_forecast_daily(munis)
 
 # Metadata.
 meta <- aemet_forecast_daily(munis, extract_metadata = TRUE)
+#> ℹ Response MIME type: "text/plain".
+#> → Returning a UTF-8 `character` string.
+#> Error in meta[keepcols == "list"]$campos: $ operator is invalid for atomic vectors
 glimpse(meta$campos)
-#> Rows: 23
-#> Columns: 5
-#> $ id          <chr> "id", "version", "elaborado", "nombre", "provincia", "fech…
-#> $ descripcion <chr> "Indicativo de municipio", "Versión", "Fecha de elaboració…
-#> $ tipo_datos  <chr> "string", "float", "dataTime", "string", "string", "date",…
-#> $ requerido   <lgl> TRUE, TRUE, TRUE, TRUE, TRUE, FALSE, FALSE, FALSE, FALSE, …
-#> $ unidad      <chr> NA, NA, NA, NA, NA, NA, "Tanto por ciento (%)", "metros (m…
+#> Error: object 'meta' not found
 
 # Variables available.
 aemet_forecast_vars_available(daily)
@@ -132,20 +129,20 @@ daily |>
 #> # A tibble: 14 × 4
 #>    municipio fecha      nombre                 temperatura$maxima $minima $dato 
 #>    <chr>     <date>     <chr>                               <int>   <int> <list>
-#>  1 15078     2026-12-14 Santiago de Compostela                 15       3 <df>  
-#>  2 15078     2026-12-15 Santiago de Compostela                 14       2 <df>  
-#>  3 15078     2026-12-16 Santiago de Compostela                 12       7 <df>  
-#>  4 15078     2026-12-17 Santiago de Compostela                 12       5 <df>  
-#>  5 15078     2026-12-18 Santiago de Compostela                 14       7 <df>  
-#>  6 15078     2026-12-19 Santiago de Compostela                 14       7 <df>  
-#>  7 15078     2026-12-20 Santiago de Compostela                 11       7 <df>  
-#>  8 27028     2026-12-14 Lugo                                   10       0 <df>  
-#>  9 27028     2026-12-15 Lugo                                    9       0 <df>  
-#> 10 27028     2026-12-16 Lugo                                    7       3 <df>  
-#> 11 27028     2026-12-17 Lugo                                    8       3 <df>  
-#> 12 27028     2026-12-18 Lugo                                   10       5 <df>  
-#> 13 27028     2026-12-19 Lugo                                   10       4 <df>  
-#> 14 27028     2026-12-20 Lugo                                    6       3 <df>  
+#>  1 15078     2026-12-16 Santiago de Compostela                 13       6 <df>  
+#>  2 15078     2026-12-17 Santiago de Compostela                 13       6 <df>  
+#>  3 15078     2026-12-18 Santiago de Compostela                 14       8 <df>  
+#>  4 15078     2026-12-19 Santiago de Compostela                 14       8 <df>  
+#>  5 15078     2026-12-20 Santiago de Compostela                 11       7 <df>  
+#>  6 15078     2026-12-21 Santiago de Compostela                 13       7 <df>  
+#>  7 15078     2026-12-22 Santiago de Compostela                 13       9 <df>  
+#>  8 27028     2026-12-16 Lugo                                    8       3 <df>  
+#>  9 27028     2026-12-17 Lugo                                    7       3 <df>  
+#> 10 27028     2026-12-18 Lugo                                   10       6 <df>  
+#> 11 27028     2026-12-19 Lugo                                   10       3 <df>  
+#> 12 27028     2026-12-20 Lugo                                    7       4 <df>  
+#> 13 27028     2026-12-21 Lugo                                   10       5 <df>  
+#> 14 27028     2026-12-22 Lugo                                    9       6 <df>  
 
 # Select and unnest.
 daily_temp <- aemet_forecast_tidy(daily, "temperatura")
@@ -155,20 +152,20 @@ daily_temp
 #> # A tibble: 14 × 14
 #>    elaborado           municipio nombre provincia id    version uvMax fecha     
 #>    <dttm>              <chr>     <chr>  <chr>     <chr>   <dbl> <int> <date>    
-#>  1 2026-12-14 13:23:08 15078     Santi… A CoruÃ±a 15078       1     1 2026-12-14
-#>  2 2026-12-14 13:23:08 15078     Santi… A CoruÃ±a 15078       1     1 2026-12-15
-#>  3 2026-12-14 13:23:08 15078     Santi… A CoruÃ±a 15078       1     1 2026-12-16
-#>  4 2026-12-14 13:23:08 15078     Santi… A CoruÃ±a 15078       1     1 2026-12-17
-#>  5 2026-12-14 13:23:08 15078     Santi… A CoruÃ±a 15078       1     1 2026-12-18
-#>  6 2026-12-14 13:23:08 15078     Santi… A CoruÃ±a 15078       1    NA 2026-12-19
-#>  7 2026-12-14 13:23:08 15078     Santi… A CoruÃ±a 15078       1    NA 2026-12-20
-#>  8 2026-12-14 13:23:08 27028     Lugo   Lugo      27028       1     1 2026-12-14
-#>  9 2026-12-14 13:23:08 27028     Lugo   Lugo      27028       1     1 2026-12-15
-#> 10 2026-12-14 13:23:08 27028     Lugo   Lugo      27028       1     1 2026-12-16
-#> 11 2026-12-14 13:23:08 27028     Lugo   Lugo      27028       1     1 2026-12-17
-#> 12 2026-12-14 13:23:08 27028     Lugo   Lugo      27028       1     1 2026-12-18
-#> 13 2026-12-14 13:23:08 27028     Lugo   Lugo      27028       1    NA 2026-12-19
-#> 14 2026-12-14 13:23:08 27028     Lugo   Lugo      27028       1    NA 2026-12-20
+#>  1 2026-12-16 19:09:10 15078     Santi… A CoruÃ±a 15078       1     1 2026-12-16
+#>  2 2026-12-16 19:09:10 15078     Santi… A CoruÃ±a 15078       1     1 2026-12-17
+#>  3 2026-12-16 19:09:10 15078     Santi… A CoruÃ±a 15078       1     1 2026-12-18
+#>  4 2026-12-16 19:09:10 15078     Santi… A CoruÃ±a 15078       1     1 2026-12-19
+#>  5 2026-12-16 19:09:10 15078     Santi… A CoruÃ±a 15078       1     1 2026-12-20
+#>  6 2026-12-16 19:09:10 15078     Santi… A CoruÃ±a 15078       1    NA 2026-12-21
+#>  7 2026-12-16 19:09:10 15078     Santi… A CoruÃ±a 15078       1    NA 2026-12-22
+#>  8 2026-12-16 19:09:10 27028     Lugo   Lugo      27028       1     1 2026-12-16
+#>  9 2026-12-16 19:09:10 27028     Lugo   Lugo      27028       1     1 2026-12-17
+#> 10 2026-12-16 19:09:10 27028     Lugo   Lugo      27028       1     1 2026-12-18
+#> 11 2026-12-16 19:09:10 27028     Lugo   Lugo      27028       1     1 2026-12-19
+#> 12 2026-12-16 19:09:10 27028     Lugo   Lugo      27028       1     1 2026-12-20
+#> 13 2026-12-16 19:09:10 27028     Lugo   Lugo      27028       1    NA 2026-12-21
+#> 14 2026-12-16 19:09:10 27028     Lugo   Lugo      27028       1    NA 2026-12-22
 #> # ℹ 6 more variables: temperatura_maxima <int>, temperatura_minima <int>,
 #> #   temperatura_6 <int>, temperatura_12 <int>, temperatura_18 <int>,
 #> #   temperatura_24 <int>
