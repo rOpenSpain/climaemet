@@ -69,7 +69,7 @@ AEMET locations:
 library(dplyr)
 stations <- aemet_stations()
 stations
-#> # A tibble: 926 × 7
+#> # A tibble: 927 × 7
 #>    indicativo indsinop nombre                 provincia altitud longitud latitud
 #>    <chr>      <chr>    <chr>                  <chr>       <dbl>    <dbl>   <dbl>
 #>  1 B013X      "08304"  ESCORCA, LLUC          ILLES BA…     490     2.89    39.8
@@ -82,11 +82,11 @@ stations
 #>  8 B248       "08303"  SIERRA DE ALFABIA, BU… ILLES BA…    1030     2.71    39.7
 #>  9 B275E      "08302"  SON BONET, AEROPUERTO  BALEARES       47     2.71    39.6
 #> 10 B278       "08306"  PALMA DE MALLORCA, AE… BALEARES        5     2.74    39.6
-#> # ℹ 916 more rows
+#> # ℹ 917 more rows
 
 # Cached during this R session.
 stations2 <- aemet_stations(verbose = TRUE)
-#> ℹ Loading "stations" from temporary cache file /tmp/Rtmpi7AYcZ/aemet_stations.rds, saved at 2026-12-16 20:41:25 UTC.
+#> ℹ Loading "stations" from temporary cache file /tmp/Rtmp89iWqJ/aemet_stations.rds, saved at 2026-12-23 18:30:05 UTC.
 
 identical(stations, stations2)
 #> [1] TRUE

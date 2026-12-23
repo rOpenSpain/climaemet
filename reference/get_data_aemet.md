@@ -55,7 +55,7 @@ AEMET OpenData API functions:
 url <- "/api/valores/climatologicos/inventarioestaciones/todasestaciones"
 
 get_data_aemet(url)
-#> # A tibble: 926 × 7
+#> # A tibble: 927 × 7
 #>    latitud provincia     altitud indicativo nombre             indsinop longitud
 #>    <chr>   <chr>         <chr>   <chr>      <chr>              <chr>    <chr>   
 #>  1 394924N ILLES BALEARS 490     B013X      ESCORCA, LLUC      "08304"  025309E 
@@ -68,7 +68,7 @@ get_data_aemet(url)
 #>  8 394406N ILLES BALEARS 1030    B248       SIERRA DE ALFABIA… "08303"  024247E 
 #>  9 393621N BALEARES      47      B275E      SON BONET, AEROPU… "08302"  024224E 
 #> 10 393339N BALEARES      5       B278       PALMA DE MALLORCA… "08306"  024412E 
-#> # ℹ 916 more rows
+#> # ℹ 917 more rows
 
 # Metadata.
 
@@ -100,10 +100,10 @@ cat(plain)
 #> PREDICCIÓN GENERAL PARA ESPAÑA 
 
 
-#> DÍA 14 DE DICIEMBRE DE 2026 A LAS 08:25 HORA OFICIAL
+#> DÍA 23 DE DICIEMBRE DE 2026 A LAS 09:14 HORA OFICIAL
 
 
-#> PREDICCIÓN VÁLIDA PARA EL LUNES 14
+#> PREDICCIÓN VÁLIDA PARA EL MIÉRCOLES 23
 
 
 #> 
@@ -112,16 +112,22 @@ cat(plain)
 #> A.- FENÓMENOS SIGNIFICATIVOS
 
 
-#> Nieblas con probabilidad de ser densas y extensas en la meseta
+#> Rachas de viento muy fuertes en Baleares, el Ampurdán, los
 
 
-#> Norte, interiores de Galicia y en las depresiones de Extremadura y
+#> Pirineos, el entorno del bajo Ebro y otros puntos de la fachada
 
 
-#> del nordeste peninsular. Probables chubascos fuertes con tormenta
+#> oriental. Heladas moderadas e incluso localmente fuertes en los
 
 
-#> en La Palma.
+#> Pirineos (mínimas por debajo de los -10 grados). Nieblas densas y
+
+
+#> persistentes al final del día en el interior de Galicia, meseta
+
+
+#> norte y depresiones del nordeste.
 
 
 #> 
@@ -130,109 +136,100 @@ cat(plain)
 #> B.- PREDICCIÓN
 
 
-#> Se mantendrá una situación de estabilidad en la Península y
+#> Durante este día, se espera una tendencia a la estabilización
 
 
-#> Baleares con un predominio de cielos poco nubosos o despejados. No
+#> con la entrada de altas presiones desde el oeste. No obstante, en
 
 
-#> obstante, durante la primera mitad del día se darán cielos
+#> la mitad norte peninsular predominarán cielos nubosos o
 
 
-#> nubosos o cubiertos en la meseta Norte y regiones de la Sur, así
+#> cubiertos, con precipitaciones de madrugada en el área
 
 
-#> como en interiores de Galicia, alto Ebro, Cantábrico oriental,
+#> cantábrica, el alto Ebro y el norte del sistema Ibérico, que
 
 
-#> Ibérica, depresiones del nordeste, Estrecho y Melilla, con brumas
+#> tenderán a cesar; nevará a partir de 800-1100 m. En la mitad sur
 
 
-#> y nieblas en amplias zonas que es probable que sean densas y
+#> y el nordeste peninsular predominarán los cielos poco nubosos o
 
 
-#> extensas en interiores de Galicia, depresiones de Extremadura y
+#> despejados. En Baleares, cielos nubosos o cubiertos con
 
 
-#> del nordeste peninsular y en la meseta Norte, donde podrán ser
+#> precipitaciones de madrugada, probablemente con granizo y cota en
 
 
-#> engelantes. A lo largo del día tenderá por lo general a levantar
+#> torno a 1000 m, tendiendo a despejar. En Canarias, cielos nubosos
 
 
-#> para quedar poco nuboso o despejado, si bien podrían ser
+#> y probables lluvias débiles y aisladas al norte de las islas de
 
 
-#> localmente persistentes. No se esperan precipitaciones, salvo con
-
-
-#> baja probabilidad alguna lluvia débil y ocasional en el extremo
-
-
-#> oriental del Cantábrico y cara norte de los Pirineos, donde
-
-
-#> podría ser en forma de nieve por encima de 1800-2000 metros. Por
-
-
-#> el contrario, en Canarias se mantendrá la inestabilidad con
-
-
-#> cielos nubosos o cubiertos y probables chubascos y tormentas en
-
-
-#> las islas occidentales, con probabilidad de ser fuertes en La
-
-
-#> Palma y una tendencia a ir despejando; con presencia de calima en
-
-
-#> altura.
+#> mayor relieve, y poco nubosos en el resto.
 
 
 #> 
 
 
-#> Las temperaturas por lo general experimentarán pocos cambios, con
+#> Habrá brumas y bancos de niebla matinales en montañas de la
 
 
-#> predominio de los ascensos en el sureste peninsular y de los
+#> mitad norte. Nieblas densas y persistentes al final del día en el
 
 
-#> descensos para las mínimas en el Cantábrico oriental y alto
-
-
-#> Ebro. Se mantendrán las heladas débiles en regiones de ambas
-
-
-#> mesetas y, localmente moderadas, en entornos de montaña de la
-
-
-#> mitad norte y del sureste peninsular.
+#> interior de Galicia, meseta norte y depresiones del nordeste.
 
 
 #> 
 
 
-#> Soplará viento moderado de componente este en Canarias y del
+#> Las temperaturas máximas subirán en gran parte de la mitad norte
 
 
-#> noroeste en Baleares y Ampurdán, con posibilidad de algún
+#> y en Canarias, bajarán en el Guadalquivir y litorales del
 
 
-#> intervalo fuerte en este caso. También intervalos moderados de
+#> sureste, y variarán poco en el resto. Las mínimas bajarán en
 
 
-#> viento del sur en litorales de Galicia y arreciando de levante en
+#> general, salvo ascensos en el Cantábrico oriental y pocos cambios
 
 
-#> el Estrecho. En el resto, viento flojo variable, con predominio de
+#> en Canarias y el entorno de la Ibérica. Heladas débiles en
 
 
-#> la componente sur en Galicia y el Cantábrico, la norte en la
+#> montañas y áreas de las depresiones del nordeste, moderadas y
 
 
-#> mitad este peninsular y la este en el Guadalquivir y Alborán.
+#> localmente fuertes en los Pirineos.
+
+
+#> 
+
+
+#> Viento de componente norte en la Península y Baleares, moderado
+
+
+#> en litorales, tercio oriental y archipiélago, y flojo en el
+
+
+#> resto; será fuerte con rachas muy fuertes en Baleares, el
+
+
+#> Ampurdán, los Pirineos, el entorno del bajo Ebro y otros puntos
+
+
+#> de la fachada oriental. Rolará a componente este en el oeste y
+
+
+#> sur peninsular. En Canarias, alisio con intervalos fuertes y
+
+
+#> probables rachas muy fuertes en áreas expuestas.
 
 
 #> 
@@ -242,8 +239,8 @@ cat(plain)
 # An image.
 
 image <- get_data_aemet("/api/mapasygraficos/analisis")
-#> ℹ Response MIME type: "image/gif".
-#> → Returning `raw` bytes. See also `base::writeBin()`.
+#> ℹ Response MIME type: "application/json".
+#> → Returning a UTF-8 `character` string.
 
 # Write and read.
 tmp <- tempfile(fileext = ".gif")

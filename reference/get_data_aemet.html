@@ -115,7 +115,7 @@ examples.</p>
 <span class="r-in"><span><span class="va">url</span> <span class="op">&lt;-</span> <span class="st">"/api/valores/climatologicos/inventarioestaciones/todasestaciones"</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">get_data_aemet</span><span class="op">(</span><span class="va">url</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 926 × 7</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 927 × 7</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    latitud provincia     altitud indicativo nombre             indsinop longitud</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> 394924N ILLES BALEARS 490     B013X      ESCORCA, LLUC      <span style="color: #949494;">"</span>08304<span style="color: #949494;">"</span>  025309E </span>
@@ -128,7 +128,7 @@ examples.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> 394406N ILLES BALEARS 1030    B248       SIERRA DE ALFABIA… <span style="color: #949494;">"</span>08303<span style="color: #949494;">"</span>  024247E </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> 393621N BALEARES      47      B275E      SON BONET, AEROPU… <span style="color: #949494;">"</span>08302<span style="color: #949494;">"</span>  024224E </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> 393339N BALEARES      5       B278       PALMA DE MALLORCA… <span style="color: #949494;">"</span>08306<span style="color: #949494;">"</span>  024412E </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 916 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 917 more rows</span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Metadata.</span></span></span>
 <span class="r-in"><span></span></span>
@@ -160,10 +160,10 @@ examples.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> PREDICCIÓN GENERAL PARA ESPAÑA 
 
 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> DÍA 14 DE DICIEMBRE DE 2026 A LAS 08:25 HORA OFICIAL
+<span class="r-out co"><span class="r-pr">#&gt;</span> DÍA 23 DE DICIEMBRE DE 2026 A LAS 09:14 HORA OFICIAL
 
 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> PREDICCIÓN VÁLIDA PARA EL LUNES 14
+<span class="r-out co"><span class="r-pr">#&gt;</span> PREDICCIÓN VÁLIDA PARA EL MIÉRCOLES 23
 
 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 
@@ -172,16 +172,22 @@ examples.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> A.- FENÓMENOS SIGNIFICATIVOS
 
 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Nieblas con probabilidad de ser densas y extensas en la meseta
+<span class="r-out co"><span class="r-pr">#&gt;</span> Rachas de viento muy fuertes en Baleares, el Ampurdán, los
 
 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Norte, interiores de Galicia y en las depresiones de Extremadura y
+<span class="r-out co"><span class="r-pr">#&gt;</span> Pirineos, el entorno del bajo Ebro y otros puntos de la fachada
 
 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> del nordeste peninsular. Probables chubascos fuertes con tormenta
+<span class="r-out co"><span class="r-pr">#&gt;</span> oriental. Heladas moderadas e incluso localmente fuertes en los
 
 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> en La Palma.
+<span class="r-out co"><span class="r-pr">#&gt;</span> Pirineos (mínimas por debajo de los -10 grados). Nieblas densas y
+
+</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> persistentes al final del día en el interior de Galicia, meseta
+
+</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> norte y depresiones del nordeste.
 
 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 
@@ -190,109 +196,100 @@ examples.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> B.- PREDICCIÓN
 
 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Se mantendrá una situación de estabilidad en la Península y
+<span class="r-out co"><span class="r-pr">#&gt;</span> Durante este día, se espera una tendencia a la estabilización
 
 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Baleares con un predominio de cielos poco nubosos o despejados. No
+<span class="r-out co"><span class="r-pr">#&gt;</span> con la entrada de altas presiones desde el oeste. No obstante, en
 
 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> obstante, durante la primera mitad del día se darán cielos
+<span class="r-out co"><span class="r-pr">#&gt;</span> la mitad norte peninsular predominarán cielos nubosos o
 
 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> nubosos o cubiertos en la meseta Norte y regiones de la Sur, así
+<span class="r-out co"><span class="r-pr">#&gt;</span> cubiertos, con precipitaciones de madrugada en el área
 
 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> como en interiores de Galicia, alto Ebro, Cantábrico oriental,
+<span class="r-out co"><span class="r-pr">#&gt;</span> cantábrica, el alto Ebro y el norte del sistema Ibérico, que
 
 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Ibérica, depresiones del nordeste, Estrecho y Melilla, con brumas
+<span class="r-out co"><span class="r-pr">#&gt;</span> tenderán a cesar; nevará a partir de 800-1100 m. En la mitad sur
 
 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> y nieblas en amplias zonas que es probable que sean densas y
+<span class="r-out co"><span class="r-pr">#&gt;</span> y el nordeste peninsular predominarán los cielos poco nubosos o
 
 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> extensas en interiores de Galicia, depresiones de Extremadura y
+<span class="r-out co"><span class="r-pr">#&gt;</span> despejados. En Baleares, cielos nubosos o cubiertos con
 
 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> del nordeste peninsular y en la meseta Norte, donde podrán ser
+<span class="r-out co"><span class="r-pr">#&gt;</span> precipitaciones de madrugada, probablemente con granizo y cota en
 
 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> engelantes. A lo largo del día tenderá por lo general a levantar
+<span class="r-out co"><span class="r-pr">#&gt;</span> torno a 1000 m, tendiendo a despejar. En Canarias, cielos nubosos
 
 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> para quedar poco nuboso o despejado, si bien podrían ser
+<span class="r-out co"><span class="r-pr">#&gt;</span> y probables lluvias débiles y aisladas al norte de las islas de
 
 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> localmente persistentes. No se esperan precipitaciones, salvo con
-
-</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> baja probabilidad alguna lluvia débil y ocasional en el extremo
-
-</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> oriental del Cantábrico y cara norte de los Pirineos, donde
-
-</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> podría ser en forma de nieve por encima de 1800-2000 metros. Por
-
-</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> el contrario, en Canarias se mantendrá la inestabilidad con
-
-</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> cielos nubosos o cubiertos y probables chubascos y tormentas en
-
-</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> las islas occidentales, con probabilidad de ser fuertes en La
-
-</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Palma y una tendencia a ir despejando; con presencia de calima en
-
-</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> altura.
+<span class="r-out co"><span class="r-pr">#&gt;</span> mayor relieve, y poco nubosos en el resto.
 
 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 
 
 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Las temperaturas por lo general experimentarán pocos cambios, con
+<span class="r-out co"><span class="r-pr">#&gt;</span> Habrá brumas y bancos de niebla matinales en montañas de la
 
 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> predominio de los ascensos en el sureste peninsular y de los
+<span class="r-out co"><span class="r-pr">#&gt;</span> mitad norte. Nieblas densas y persistentes al final del día en el
 
 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> descensos para las mínimas en el Cantábrico oriental y alto
-
-</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Ebro. Se mantendrán las heladas débiles en regiones de ambas
-
-</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> mesetas y, localmente moderadas, en entornos de montaña de la
-
-</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> mitad norte y del sureste peninsular.
+<span class="r-out co"><span class="r-pr">#&gt;</span> interior de Galicia, meseta norte y depresiones del nordeste.
 
 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 
 
 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Soplará viento moderado de componente este en Canarias y del
+<span class="r-out co"><span class="r-pr">#&gt;</span> Las temperaturas máximas subirán en gran parte de la mitad norte
 
 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> noroeste en Baleares y Ampurdán, con posibilidad de algún
+<span class="r-out co"><span class="r-pr">#&gt;</span> y en Canarias, bajarán en el Guadalquivir y litorales del
 
 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> intervalo fuerte en este caso. También intervalos moderados de
+<span class="r-out co"><span class="r-pr">#&gt;</span> sureste, y variarán poco en el resto. Las mínimas bajarán en
 
 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> viento del sur en litorales de Galicia y arreciando de levante en
+<span class="r-out co"><span class="r-pr">#&gt;</span> general, salvo ascensos en el Cantábrico oriental y pocos cambios
 
 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> el Estrecho. En el resto, viento flojo variable, con predominio de
+<span class="r-out co"><span class="r-pr">#&gt;</span> en Canarias y el entorno de la Ibérica. Heladas débiles en
 
 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> la componente sur en Galicia y el Cantábrico, la norte en la
+<span class="r-out co"><span class="r-pr">#&gt;</span> montañas y áreas de las depresiones del nordeste, moderadas y
 
 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> mitad este peninsular y la este en el Guadalquivir y Alborán.
+<span class="r-out co"><span class="r-pr">#&gt;</span> localmente fuertes en los Pirineos.
+
+</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 
+
+</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Viento de componente norte en la Península y Baleares, moderado
+
+</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> en litorales, tercio oriental y archipiélago, y flojo en el
+
+</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> resto; será fuerte con rachas muy fuertes en Baleares, el
+
+</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Ampurdán, los Pirineos, el entorno del bajo Ebro y otros puntos
+
+</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> de la fachada oriental. Rolará a componente este en el oeste y
+
+</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> sur peninsular. En Canarias, alisio con intervalos fuertes y
+
+</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> probables rachas muy fuertes en áreas expuestas.
 
 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 
@@ -302,8 +299,8 @@ examples.</p>
 <span class="r-in"><span><span class="co"># An image.</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">image</span> <span class="op">&lt;-</span> <span class="fu">get_data_aemet</span><span class="op">(</span><span class="st">"/api/mapasygraficos/analisis"</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Response MIME type: <span style="color: #0000BB;">"image/gif"</span>.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> → Returning `raw` bytes. See also `base::writeBin()`.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Response MIME type: <span style="color: #0000BB;">"application/json"</span>.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> → Returning a UTF-8 `character` string.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Write and read.</span></span></span>
 <span class="r-in"><span><span class="va">tmp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".gif"</span><span class="op">)</span></span></span>
