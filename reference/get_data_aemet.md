@@ -100,10 +100,10 @@ cat(plain)
 #> PREDICCIÓN GENERAL PARA ESPAÑA 
 
 
-#> DÍA 23 DE DICIEMBRE DE 2026 A LAS 09:14 HORA OFICIAL
+#> DÍA 27 DE DICIEMBRE DE 2026 A LAS 08:05 HORA OFICIAL
 
 
-#> PREDICCIÓN VÁLIDA PARA EL MIÉRCOLES 23
+#> PREDICCIÓN VÁLIDA PARA EL DOMINGO 27
 
 
 #> 
@@ -112,22 +112,31 @@ cat(plain)
 #> A.- FENÓMENOS SIGNIFICATIVOS
 
 
-#> Rachas de viento muy fuertes en Baleares, el Ampurdán, los
+#> Rachas muy fuertes de viento (superiores a 70 km/h) de componente
 
 
-#> Pirineos, el entorno del bajo Ebro y otros puntos de la fachada
+#> este en Canarias y de norte en el Ebro y aledaños, Baleares,
 
 
-#> oriental. Heladas moderadas e incluso localmente fuertes en los
+#> Ampurdán y Pirineos, incluso puntualmente huracanadas (superiores
 
 
-#> Pirineos (mínimas por debajo de los -10 grados). Nieblas densas y
+#> a 120 km/h) en cumbres de Pirineos y zonas expuestas del Bajo
 
 
-#> persistentes al final del día en el interior de Galicia, meseta
+#> Ebro. Descenso de notable a extraordinario (mayor de 6 grados) de
 
 
-#> norte y depresiones del nordeste.
+#> las temperaturas máximas en amplias zonas de interior de la mitad
+
+
+#> norte peninsular. Nieblas densas durante la mañana en la
+
+
+#> depresión central de Lleida y en zonas de la meseta norte, donde
+
+
+#> podrán ser engelantes y volverán a formarse a últimas horas.
 
 
 #> 
@@ -136,100 +145,115 @@ cat(plain)
 #> B.- PREDICCIÓN
 
 
-#> Durante este día, se espera una tendencia a la estabilización
+#> Se espera que persista una situación dominada por las altas
 
 
-#> con la entrada de altas presiones desde el oeste. No obstante, en
+#> presiones en la mayor parte de la Península y Baleares. No
 
 
-#> la mitad norte peninsular predominarán cielos nubosos o
+#> obstante, la llegada de un frente frío y la posterior entrada de
 
 
-#> cubiertos, con precipitaciones de madrugada en el área
+#> un flujo húmedo del norte dejarán un predominio de cielos
 
 
-#> cantábrica, el alto Ebro y el norte del sistema Ibérico, que
+#> nubosos o cubiertos en la mitad norte peninsular, con
 
 
-#> tenderán a cesar; nevará a partir de 800-1100 m. En la mitad sur
+#> precipitaciones en el extremo norte y en la Ibérica. La cota de
 
 
-#> y el nordeste peninsular predominarán los cielos poco nubosos o
+#> nieve se situará en torno a 1200-1400 m. Posibles chubascos en
 
 
-#> despejados. En Baleares, cielos nubosos o cubiertos con
+#> Mallorca y Menorca, menos probables en el nordeste de Cataluña,
 
 
-#> precipitaciones de madrugada, probablemente con granizo y cota en
+#> durante la segunda mitad del día. Cielos con intervalos de nubes
 
 
-#> torno a 1000 m, tendiendo a despejar. En Canarias, cielos nubosos
+#> altas en la mitad sur peninsular, y en Canarias cielos nubosos en
 
 
-#> y probables lluvias débiles y aisladas al norte de las islas de
+#> vertientes norte de las islas montañosas y poco nuboso en el
 
 
-#> mayor relieve, y poco nubosos en el resto.
-
-
-#> 
-
-
-#> Habrá brumas y bancos de niebla matinales en montañas de la
-
-
-#> mitad norte. Nieblas densas y persistentes al final del día en el
-
-
-#> interior de Galicia, meseta norte y depresiones del nordeste.
+#> resto.
 
 
 #> 
 
 
-#> Las temperaturas máximas subirán en gran parte de la mitad norte
+#> Probables nieblas matinales afectando a la meseta, Baleares,
 
 
-#> y en Canarias, bajarán en el Guadalquivir y litorales del
+#> Galicia, Alborán y depresiones del nordeste, con bancos de niebla
 
 
-#> sureste, y variarán poco en el resto. Las mínimas bajarán en
+#> que podrán ser persistentes en montañas y zonas bajas de la
 
 
-#> general, salvo ascensos en el Cantábrico oriental y pocos cambios
-
-
-#> en Canarias y el entorno de la Ibérica. Heladas débiles en
-
-
-#> montañas y áreas de las depresiones del nordeste, moderadas y
-
-
-#> localmente fuertes en los Pirineos.
+#> mitad norte.
 
 
 #> 
 
 
-#> Viento de componente norte en la Península y Baleares, moderado
+#> Las temperaturas máximas descenderán en la Península y
 
 
-#> en litorales, tercio oriental y archipiélago, y flojo en el
+#> Baleares, de forma notable a extraordinaria en amplias zonas de
 
 
-#> resto; será fuerte con rachas muy fuertes en Baleares, el
+#> interior de la mitad norte, exceptuando zonas bajas de la meseta
 
 
-#> Ampurdán, los Pirineos, el entorno del bajo Ebro y otros puntos
+#> norte con ascensos. También ascensos en Melilla e islas Canarias
 
 
-#> de la fachada oriental. Rolará a componente este en el oeste y
+#> orientales. Las mínimas ascenderán en el Ebro, cuadrante
 
 
-#> sur peninsular. En Canarias, alisio con intervalos fuertes y
+#> noroeste y de forma localmente notable en el Cantábrico. Pocos
 
 
-#> probables rachas muy fuertes en áreas expuestas.
+#> cambios en Canarias y predominio de los descensos en el resto. Se
+
+
+#> esperan heladas débiles en ambas mesetas, depresiones del
+
+
+#> nordeste y en montañas de la mitad norte y del sureste,
+
+
+#> localmente moderadas en la meseta norte.
+
+
+#> 
+
+
+#> Soplará viento de componente norte en la Península y Baleares,
+
+
+#> con poniente en el Estrecho y Alborán. Será en general moderado
+
+
+#> en los litorales, Baleares y cuadrante nordeste y flojo en el
+
+
+#> resto, llegando a fuerte con probables rachas muy fuertes en el
+
+
+#> Ebro y zonas aledañas, Ampurdán, norte de Baleares y Pirineo,
+
+
+#> incluso puntualmente huracanadas en cumbres de Pirineos y zonas
+
+
+#> expuestas del Bajo Ebro. En Canarias soplará el viento de
+
+
+#> componente este con intervalos fuertes y alguna racha muy fuerte.
 
 
 #> 
