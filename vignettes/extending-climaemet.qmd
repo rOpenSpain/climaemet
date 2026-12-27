@@ -73,51 +73,58 @@ cat("<blockquote>", clean, "</blockquote>", sep = "\n")
 <blockquote>
 AGENCIA ESTATAL DE METEOROLOGÍA
 PREDICCIÓN GENERAL PARA ESPAÑA 
-DÍA 14 DE DICIEMBRE DE 2026 A LAS 08:25 HORA OFICIAL
-PREDICCIÓN VÁLIDA PARA EL LUNES 14
+DÍA 27 DE DICIEMBRE DE 2026 A LAS 08:05 HORA OFICIAL
+PREDICCIÓN VÁLIDA PARA EL DOMINGO 27
 
 A.- FENÓMENOS SIGNIFICATIVOS
-Nieblas con probabilidad de ser densas y extensas en la meseta
-Norte, interiores de Galicia y en las depresiones de Extremadura y
-del nordeste peninsular. Probables chubascos fuertes con tormenta
-en La Palma.
+Rachas muy fuertes de viento (superiores a 70 km/h) de componente
+este en Canarias y de norte en el Ebro y aledaños, Baleares,
+Ampurdán y Pirineos, incluso puntualmente huracanadas (superiores
+a 120 km/h) en cumbres de Pirineos y zonas expuestas del Bajo
+Ebro. Descenso de notable a extraordinario (mayor de 6 grados) de
+las temperaturas máximas en amplias zonas de interior de la mitad
+norte peninsular. Nieblas densas durante la mañana en la
+depresión central de Lleida y en zonas de la meseta norte, donde
+podrán ser engelantes y volverán a formarse a últimas horas.
 
 B.- PREDICCIÓN
-Se mantendrá una situación de estabilidad en la Península y
-Baleares con un predominio de cielos poco nubosos o despejados. No
-obstante, durante la primera mitad del día se darán cielos
-nubosos o cubiertos en la meseta Norte y regiones de la Sur, así
-como en interiores de Galicia, alto Ebro, Cantábrico oriental,
-Ibérica, depresiones del nordeste, Estrecho y Melilla, con brumas
-y nieblas en amplias zonas que es probable que sean densas y
-extensas en interiores de Galicia, depresiones de Extremadura y
-del nordeste peninsular y en la meseta Norte, donde podrán ser
-engelantes. A lo largo del día tenderá por lo general a levantar
-para quedar poco nuboso o despejado, si bien podrían ser
-localmente persistentes. No se esperan precipitaciones, salvo con
-baja probabilidad alguna lluvia débil y ocasional en el extremo
-oriental del Cantábrico y cara norte de los Pirineos, donde
-podría ser en forma de nieve por encima de 1800-2000 metros. Por
-el contrario, en Canarias se mantendrá la inestabilidad con
-cielos nubosos o cubiertos y probables chubascos y tormentas en
-las islas occidentales, con probabilidad de ser fuertes en La
-Palma y una tendencia a ir despejando; con presencia de calima en
-altura.
+Se espera que persista una situación dominada por las altas
+presiones en la mayor parte de la Península y Baleares. No
+obstante, la llegada de un frente frío y la posterior entrada de
+un flujo húmedo del norte dejarán un predominio de cielos
+nubosos o cubiertos en la mitad norte peninsular, con
+precipitaciones en el extremo norte y en la Ibérica. La cota de
+nieve se situará en torno a 1200-1400 m. Posibles chubascos en
+Mallorca y Menorca, menos probables en el nordeste de Cataluña,
+durante la segunda mitad del día. Cielos con intervalos de nubes
+altas en la mitad sur peninsular, y en Canarias cielos nubosos en
+vertientes norte de las islas montañosas y poco nuboso en el
+resto.
 
-Las temperaturas por lo general experimentarán pocos cambios, con
-predominio de los ascensos en el sureste peninsular y de los
-descensos para las mínimas en el Cantábrico oriental y alto
-Ebro. Se mantendrán las heladas débiles en regiones de ambas
-mesetas y, localmente moderadas, en entornos de montaña de la
-mitad norte y del sureste peninsular.
+Probables nieblas matinales afectando a la meseta, Baleares,
+Galicia, Alborán y depresiones del nordeste, con bancos de niebla
+que podrán ser persistentes en montañas y zonas bajas de la
+mitad norte.
 
-Soplará viento moderado de componente este en Canarias y del
-noroeste en Baleares y Ampurdán, con posibilidad de algún
-intervalo fuerte en este caso. También intervalos moderados de
-viento del sur en litorales de Galicia y arreciando de levante en
-el Estrecho. En el resto, viento flojo variable, con predominio de
-la componente sur en Galicia y el Cantábrico, la norte en la
-mitad este peninsular y la este en el Guadalquivir y Alborán.
+Las temperaturas máximas descenderán en la Península y
+Baleares, de forma notable a extraordinaria en amplias zonas de
+interior de la mitad norte, exceptuando zonas bajas de la meseta
+norte con ascensos. También ascensos en Melilla e islas Canarias
+orientales. Las mínimas ascenderán en el Ebro, cuadrante
+noroeste y de forma localmente notable en el Cantábrico. Pocos
+cambios en Canarias y predominio de los descensos en el resto. Se
+esperan heladas débiles en ambas mesetas, depresiones del
+nordeste y en montañas de la mitad norte y del sureste,
+localmente moderadas en la meseta norte.
+
+Soplará viento de componente norte en la Península y Baleares,
+con poniente en el Estrecho y Alborán. Será en general moderado
+en los litorales, Baleares y cuadrante nordeste y flojo en el
+resto, llegando a fuerte con probables rachas muy fuertes en el
+Ebro y zonas aledañas, Ampurdán, norte de Baleares y Pirineo,
+incluso puntualmente huracanadas en cumbres de Pirineos y zonas
+expuestas del Bajo Ebro. En Canarias soplará el viento de
+componente este con intervalos fuertes y alguna racha muy fuerte.
 
 
 </blockquote>
@@ -147,8 +154,8 @@ knitr::kable(get_metadata_aemet(a_map))
 
 ``` r
 the_map <- get_data_aemet(a_map)
-#> ℹ Response MIME type: "image/gif".
-#> → Returning `raw` bytes. See also `base::writeBin()`.
+#> ℹ Response MIME type: "application/json".
+#> → Returning a UTF-8 `character` string.
 
 # Write as GIF and include it.
 giffile <- "example-gif.gif"
