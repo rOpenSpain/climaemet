@@ -266,6 +266,14 @@ get_metadata_aemet <- function(apidest, verbose = FALSE) {
 
   try_list <- try_parse_resp(response_data)
 
+  # Simplify arrays of metadata records while keeping nested fields together.
+  if (is.list(try_list) && is.null(names(try_list))) {
+    try_list <- jsonlite::parse_json(
+      httr2::resp_body_string(response_data),
+      simplifyVector = TRUE
+    )
+  }
+
   if (is.list(try_list)) {
     try_list <- try_list[lapply(try_list, length) > 0]
   }

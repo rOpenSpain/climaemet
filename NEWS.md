@@ -1,6 +1,7 @@
 # climaemet (development version)
 
 - The minimum required **R** version is now 4.2.0 to support current **ggplot2** dependencies.
+- `aemet_forecast_daily()` and `aemet_forecast_hourly()` now read forecast metadata returned as a JSON array.
 
 # climaemet 1.6.0
 

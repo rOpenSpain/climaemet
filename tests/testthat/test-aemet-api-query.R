@@ -176,6 +176,21 @@ test_that("get_metadata_aemet parses JSON, text, and raw responses", {
   expect_identical(rawToChar(ss), test_vector)
 })
 
+test_that("get_metadata_aemet preserves fields in a JSON array", {
+  local_fake_api_key()
+  httr2::local_mocked_responses(list(
+    mock_aemet_response('{"estado":200,"metadatos":"metadata-url"}'),
+    mock_aemet_response(
+      '[{"formato":"json","campos":[{"id":"id"},{"id":"nombre"}]}]'
+    )
+  ))
+
+  meta <- get_metadata_aemet("endpoint")
+  expect_s3_class(meta, "tbl_df")
+  expect_identical(meta$formato, "json")
+  expect_identical(meta$campos[[1]]$id, c("id", "nombre"))
+})
+
 test_that("aemet_api_call handles success and HTTP error statuses", {
   apikey <- local_fake_api_key()
 
