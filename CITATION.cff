@@ -59,17 +59,15 @@ contact:
   orcid: https://orcid.org/0000-0001-8457-4658
 keywords:
 - aemet
+- api
 - climate
 - cran
-- data
-- forecast-api
 - r
 - r-package
 - ropenspain
 - rstats
-- science
 - spain
-- weather-api
+- weather
 references:
 - type: software
   title: 'R: A Language and Environment for Statistical Computing'
