@@ -7,23 +7,20 @@
 <!-- badges: start -->
 
 [![rOS-badge](https://ropenspain.github.io/rostemplate/reference/figures/ropenspain-badge.svg)](https://ropenspain.es/)
-[![CRAN
-status](https://www.r-pkg.org/badges/version/climaemet)](https://CRAN.R-project.org/package=climaemet)
-[![CRAN_time_from_release](https://www.r-pkg.org/badges/ago/climaemet)](https://cran.r-project.org/package=climaemet)
-[![CRAN_latest_release_date](https://www.r-pkg.org/badges/last-release/climaemet)](https://cran.r-project.org/package=climaemet)
-[![CRAN
-results](https://badges.cranchecks.info/worst/climaemet.svg)](https://cran.r-project.org/web/checks/check_results_climaemet.html)
+[![CRAN-status](https://www.r-pkg.org/badges/version/climaemet)](https://CRAN.R-project.org/package=climaemet)
+[![CRAN-results](https://badges.cranchecks.info/worst/climaemet.svg)](https://cran.r-project.org/web/checks/check_results_climaemet.html)
+[![Downloads](https://cranlogs.r-pkg.org/badges/climaemet)](https://cran.r-project.org/package=climaemet)
 [![r-universe](https://ropenspain.r-universe.dev/badges/climaemet)](https://ropenspain.r-universe.dev/climaemet)
 [![R-CMD-check](https://github.com/rOpenSpain/climaemet/actions/workflows/roscron-check-full.yaml/badge.svg)](https://github.com/rOpenSpain/climaemet/actions/workflows/roscron-check-full.yaml)
 [![codecov](https://codecov.io/gh/rOpenSpain/climaemet/graph/badge.svg?token=ZD3FL138Z4)](https://app.codecov.io/gh/rOpenSpain/climaemet)
 [![DOI](https://img.shields.io/badge/DOI-10.5281/zenodo.5205573-blue)](https://doi.org/10.5281/zenodo.5205573)
-[![metacran
-downloads](https://cranlogs.r-pkg.org/badges/climaemet)](https://cran.r-project.org/package=climaemet)
-![GitHub
-License](https://img.shields.io/github/license/rOpenSpain/climaemet?color=blue)
 [![Project Status: Active – The project has reached a stable, usable
 state and is being actively
 developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
+[![CRAN_time_from_release](https://www.r-pkg.org/badges/ago/climaemet)](https://cran.r-project.org/package=climaemet)
+[![CRAN_latest_release_date](https://www.r-pkg.org/badges/last-release/climaemet)](https://cran.r-project.org/package=climaemet)
+![GitHub
+License](https://img.shields.io/github/license/rOpenSpain/climaemet?color=blue)
 
 <!-- badges: end -->
 
@@ -258,6 +255,14 @@ ggwindrose(
 <img src="man/figures/README-windrose-1.png" style="width:100.0%"
 data-fig-alt="Wind rose for Zaragoza Airport from 2000 to 2020. Compass directions surround the plot and radial distance gives the percentage of observations, while stacked colors represent wind speed intervals of 0-4, 4-8, 8-12 and 12-16 meters per second. Northwesterly winds are most frequent, followed by westerly winds. "
 alt="Wind rose showing wind speed and direction." />
+
+## Contributing
+
+Report bugs in the [issue
+tracker](https://github.com/rOpenSpain/climaemet/issues) and see the
+[contributing
+guide](https://ropenspain.github.io/climaemet/CONTRIBUTING.html) before
+proposing changes.
 
 ## Code of conduct
 
