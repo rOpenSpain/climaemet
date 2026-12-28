@@ -238,6 +238,14 @@ ggwindrose(
 ![Wind rose showing wind speed and
 direction.](reference/figures/README-windrose-1.png)
 
+## Contributing
+
+Report bugs in the [issue
+tracker](https://github.com/rOpenSpain/climaemet/issues) and see the
+[contributing
+guide](https://ropenspain.github.io/climaemet/CONTRIBUTING.html) before
+proposing changes.
+
 ## Code of conduct
 
 This project is released with a Contributor Code of Conduct. By
