@@ -386,7 +386,7 @@
   "applicationCategory": "Meteorology",
   "isPartOf": "https://ropenspain.es/",
   "keywords": ["aemet", "api", "climate", "cran", "r", "r-package", "ropenspain", "rstats", "spain", "weather"],
-  "fileSize": "822.619KB",
+  "fileSize": "827.11KB",
   "citation": [
     {
       "@type": "SoftwareSourceCode",

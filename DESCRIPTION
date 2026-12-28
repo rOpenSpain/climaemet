@@ -64,5 +64,5 @@ Encoding: UTF-8
 LazyData: true
 X-schema.org-applicationCategory: Meteorology
 X-schema.org-isPartOf: https://ropenspain.es/
-X-schema.org-keywords: aemet, api, climate, cran, r, r-package, ropenspain,
-    rstats, spain, weather
+X-schema.org-keywords: aemet, api, climate, cran, r, r-package,
+    ropenspain, rstats, spain, weather
