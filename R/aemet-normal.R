@@ -21,9 +21,9 @@
 #' @seealso [aemet_stations()] for station identifiers.
 #'
 #' @family climatology
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examplesIf aemet_detect_api_key()
 #' obs <- aemet_normal_clim(c("9434", "3195"))
 #' dplyr::glimpse(obs)
@@ -81,8 +81,8 @@ aemet_normal_clim <- function(
 #' @rdname aemet_normal
 #' @name aemet_normal
 #'
-#' @export
 #' @encoding UTF-8
+#' @export
 aemet_normal_clim_all <- function(
   verbose = FALSE,
   return_sf = FALSE,

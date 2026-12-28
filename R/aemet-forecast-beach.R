@@ -13,9 +13,9 @@
 #' @seealso [aemet_beaches()] for beach codes.
 #'
 #' @family forecasts
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examplesIf aemet_detect_api_key()
 #' # Forecast for beaches in Palma, Mallorca.
 #' library(dplyr)

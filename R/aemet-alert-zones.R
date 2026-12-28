@@ -15,9 +15,9 @@
 #' @family alerts
 #'
 #' @family locations
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examplesIf aemet_detect_api_key()
 #' library(dplyr)
 #' alert_zones <- aemet_alert_zones()

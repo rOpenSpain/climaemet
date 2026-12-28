@@ -24,9 +24,8 @@
 #' @seealso [aemet_stations()] for station identifiers.
 #'
 #' @family observations
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examplesIf aemet_detect_api_key()
 #' obs <- aemet_last_obs(c("9434", "3195"))

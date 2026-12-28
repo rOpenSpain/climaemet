@@ -22,9 +22,9 @@
 #' @seealso [climaemet_9434_temp].
 #'
 #' @family stripes
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examplesIf aemet_detect_api_key()
 #' \donttest{
 #'
@@ -126,9 +126,9 @@ climatestripes_station <- function(
 #' @seealso [climaemet_9434_temp].
 #'
 #' @family stripes
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' \donttest{
 #' library(ggplot2)
@@ -436,6 +436,7 @@ ggstripes <- function(
 
 #' @rdname climatestripes_station
 #' @usage NULL
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 ggstripes_station <- climatestripes_station

@@ -29,8 +29,9 @@
 #'
 #' @concept aemet_low
 #'
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examplesIf aemet_detect_api_key()
 #' # Run only when AEMET_API_KEY is detected.
 #'
@@ -181,8 +182,9 @@ get_data_aemet <- function(apidest, verbose = FALSE) {
 
 #' @rdname get_data_aemet
 #' @name get_data_aemet
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 get_metadata_aemet <- function(apidest, verbose = FALSE) {
   # Manage the API key.
   apikey_detected <- aemet_detect_api_key()

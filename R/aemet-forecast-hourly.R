@@ -29,9 +29,9 @@
 #'   through [mapSpain::esp_get_munic()]. See also **Examples**.
 #'
 #' @family forecasts
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examplesIf aemet_detect_api_key()
 #'
 #' # Select cities.

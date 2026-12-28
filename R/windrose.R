@@ -21,9 +21,9 @@
 #' - [climaemet_9434_wind] provides example wind observations.
 #'
 #' @family wind
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examplesIf aemet_detect_api_key()
 #' windrose_days("9434",
 #'   start = "2000-12-01",
@@ -107,9 +107,9 @@ windrose_days <- function(
 #' - [climaemet_9434_wind] provides example wind observations.
 #'
 #' @family wind
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examplesIf aemet_detect_api_key()
 #' \donttest{
 #' # Do not run this example.
@@ -203,9 +203,9 @@ windrose_period <- function(
 #'   [ggwindrose()] and [climaemet_9434_wind].
 #'
 #' @family wind
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' library(ggplot2)
 #'

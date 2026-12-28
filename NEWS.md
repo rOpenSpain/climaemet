@@ -57,8 +57,8 @@
 
 # climaemet 1.2.1
 
-- `aemet_monthly_period(extract_metadata = TRUE)` now honors the `start` and `end` arguments.
 - Documentation was updated.
+- `aemet_monthly_period(extract_metadata = TRUE)` now honors the `start` and `end` arguments.
 
 # climaemet 1.2.0
 

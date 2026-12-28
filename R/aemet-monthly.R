@@ -22,9 +22,9 @@
 #' @seealso [aemet_stations()] for station identifiers.
 #'
 #' @family climatology
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examplesIf aemet_detect_api_key()
 #' obs <- aemet_monthly_clim(station = c("9434", "3195"), year = 2000)
 #' dplyr::glimpse(obs)
@@ -96,8 +96,8 @@ aemet_monthly_clim <- function(
 #'
 #' @param end A numeric value specifying the end year in `YYYY` format.
 #'
-#' @export
 #' @encoding UTF-8
+#' @export
 aemet_monthly_period <- function(
   station = NULL,
   start = as.integer(format(Sys.Date(), "%Y")),
@@ -184,9 +184,8 @@ aemet_monthly_period <- function(
 }
 
 #' @rdname aemet_monthly
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 aemet_monthly_period_all <- function(
   start = as.integer(format(Sys.Date(), "%Y")),
   end = start,

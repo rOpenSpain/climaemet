@@ -4,8 +4,6 @@
 #'
 #' Retrieves the weather stations available from the AEMET OpenData API.
 #'
-#' @inheritParams aemet_last_obs verbose return_sf
-#'
 #' @section Caching:
 #'   The first result retrieved in each session is temporarily cached in
 #'   [tempdir()] to avoid unnecessary requests.
@@ -13,6 +11,8 @@
 #' @inheritSection aemet_api_key API key
 #'
 #' @inherit aemet_last_obs return
+#'
+#' @inheritParams aemet_last_obs verbose return_sf
 #'
 #' @note Code adapted from the project at <https://github.com/SevillaR/aemet>.
 #'
@@ -22,9 +22,9 @@
 #'   [aemet_extremes_clim()] retrieve station climatology.
 #'
 #' @family locations
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examplesIf aemet_detect_api_key()
 #' library(dplyr)
 #' stations <- aemet_stations()

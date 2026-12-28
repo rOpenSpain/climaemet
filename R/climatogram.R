@@ -35,9 +35,9 @@
 #' @seealso [climaemet_9434_climatogram].
 #'
 #' @family climatogram
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examplesIf aemet_detect_api_key()
 #' climatogram_normal("9434")
 climatogram_normal <- function(
@@ -127,9 +127,9 @@ climatogram_normal <- function(
 #' @inherit climatogram_normal return references seealso
 #'
 #' @family climatogram
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examplesIf aemet_detect_api_key()
 #' \donttest{
 #' climatogram_period("9434", start = 2015, end = 2020, labels = "en")
@@ -261,9 +261,8 @@ climatogram_period <- function(
 #' - [readr::locale()] provides language-specific month labels.
 #'
 #' @family climatogram
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examples
 #'

@@ -37,8 +37,9 @@
 #' @family aemet_api
 #' @concept aemet_auth
 #'
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' # Do not run these examples.
 #'
@@ -116,8 +117,8 @@ aemet_api_key <- function(apikey, overwrite = FALSE, install = FALSE) {
 #' @family aemet_api
 #' @concept aemet_auth
 #'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examples
 #'
@@ -161,8 +162,8 @@ aemet_detect_api_key <- function(...) {
 }
 
 #' @rdname aemet_detect_api_key
-#' @export
 #' @encoding UTF-8
+#' @export
 aemet_show_api_key <- function(...) {
   # Expose the internal function.
   aemet_detect_api_key()

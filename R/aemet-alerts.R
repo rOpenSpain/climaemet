@@ -27,9 +27,9 @@
 #' @family alerts
 #'
 #' @family observations
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examplesIf aemet_detect_api_key()
 #' # Display CCAA names.
 #' library(dplyr)

@@ -17,9 +17,9 @@
 #'   [tibble][tibble::tbl_df] from [aemet_forecast_tidy()].
 #'
 #' @family forecasts
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examplesIf aemet_detect_api_key()
 #' # Hourly values.
 #' hourly <- aemet_forecast_hourly(c("15030", "28079"))
@@ -143,8 +143,8 @@ aemet_forecast_tidy <- function(x, var) {
 }
 
 #' @rdname aemet_forecast_utils
-#' @export
 #' @encoding UTF-8
+#' @export
 aemet_forecast_vars_available <- function(x) {
   col_types <- get_col_first_class(x)
   var_cols <- names(col_types[col_types %in% c("list", "data.frame")])

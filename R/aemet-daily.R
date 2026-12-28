@@ -27,9 +27,9 @@
 #' @seealso [aemet_stations()] for station identifiers.
 #'
 #' @family climatology
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examplesIf aemet_detect_api_key()
 #'
 #' library(dplyr)
@@ -143,8 +143,9 @@ aemet_daily_clim <- function(
 
 #' @rdname aemet_daily
 #' @name aemet_daily
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 aemet_daily_period <- function(
   station,
   start = as.integer(format(Sys.Date(), "%Y")),
@@ -177,8 +178,9 @@ aemet_daily_period <- function(
 
 #' @rdname aemet_daily
 #' @name aemet_daily
-#' @export
+#'
 #' @encoding UTF-8
+#' @export
 aemet_daily_period_all <- function(
   start = as.integer(format(Sys.Date(), "%Y")),
   end = start,

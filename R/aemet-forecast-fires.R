@@ -24,9 +24,8 @@
 #' @source <https://www.aemet.es/en/eltiempo/prediccion/incendios>.
 #'
 #' @family forecasts
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examplesIf aemet_detect_api_key()
 #' aemet_forecast_fires(extract_metadata = TRUE)

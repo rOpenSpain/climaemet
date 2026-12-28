@@ -19,9 +19,9 @@
 #' @seealso [aemet_stations()] for station identifiers.
 #'
 #' @family climatology
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examplesIf aemet_detect_api_key()
 #' obs <- aemet_extremes_clim(c("9434", "3195"))
 #' dplyr::glimpse(obs)

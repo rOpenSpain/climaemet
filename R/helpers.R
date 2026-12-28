@@ -12,9 +12,9 @@
 #' <https://github.com/SevillaR/aemet>.
 #'
 #' @family helpers
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' dms2decdegrees("055245W")
 dms2decdegrees <- function(input = NULL) {
@@ -36,8 +36,9 @@ dms2decdegrees <- function(input = NULL) {
 }
 
 #' @rdname dms2decdegrees
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' dms2decdegrees_2("-3º 40' 37\"")
 dms2decdegrees_2 <- function(input = NULL) {
@@ -72,9 +73,9 @@ dms2decdegrees_2 <- function(input = NULL) {
 #'   `YYYY-MM-DD` format.
 #'
 #' @family helpers
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
+#'
 #' @examples
 #' first_day_of_year(2000)
 #' last_day_of_year(2020)
@@ -92,8 +93,8 @@ first_day_of_year <- function(year = NULL) {
 }
 
 #' @rdname day_of_year
-#' @export
 #' @encoding UTF-8
+#' @export
 last_day_of_year <- function(year = NULL) {
   if (any(is.null(year), !is.numeric(year))) {
     cli::cli_abort(paste0(

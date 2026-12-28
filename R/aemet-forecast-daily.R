@@ -1,6 +1,6 @@
 #' @rdname aemet_forecast
-#' @export
 #' @encoding UTF-8
+#' @export
 aemet_forecast_daily <- function(
   x,
   verbose = FALSE,
