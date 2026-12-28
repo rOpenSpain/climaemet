@@ -124,9 +124,9 @@ CRAN release: 2024-06-23
 
 CRAN release: 2024-01-30
 
+- Documentation was updated.
 - `aemet_monthly_period(extract_metadata = TRUE)` now honors the `start`
   and `end` arguments.
-- Documentation was updated.
 
 ## climaemet 1.2.0
 
