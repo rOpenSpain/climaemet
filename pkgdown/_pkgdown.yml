@@ -18,6 +18,16 @@ figures:
   dpi: 300
   fig.retina: 2
 
+authors:
+  Manuel Pizarro:
+    href: "https://github.com/mpizarrotig"
+  Diego Hernangómez:
+    href: "https://dieghernan.github.io/"
+  Gema Fernández-Avilés:
+    href: "https://blog.uclm.es/gemafaviles/"
+  AEMET:
+    href: "https://www.aemet.es/"
+
 reference:
 - title: Data access
   desc: >
@@ -128,16 +138,6 @@ articles:
   contents:
   - articles/interpolation
   - geostatistical-interpolation-spain
-
-authors:
-  Manuel Pizarro:
-    href: "https://github.com/mpizarrotig"
-  Diego Hernangómez:
-    href: "https://dieghernan.github.io/"
-  Gema Fernández-Avilés:
-    href: "https://blog.uclm.es/gemafaviles/"
-  AEMET:
-    href: "https://www.aemet.es/"
 
 external-articles:
 - name: geostatistical-interpolation-spain
