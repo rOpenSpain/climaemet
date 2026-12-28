@@ -74,7 +74,7 @@ ggclimat_walter_lieth(
 
 - ...:
 
-  Further graphic arguments.
+  Additional arguments are ignored.
 
 ## Value
 

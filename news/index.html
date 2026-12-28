@@ -85,7 +85,8 @@
 <ul><li>Updated code for deprecations in <strong>ggplot2</strong> &gt;= 3.5.0.</li>
 <li>Messages, warnings and errors are now more informative thanks to <strong>cli</strong>.</li>
 <li>Performance improvements: <strong>climaemet</strong> now uses <code><a href="https://httr2.r-lib.org/reference/req_throttle.html" class="external-link">httr2::req_throttle()</a></code> to manage API calls. The rate is strictly limited by the <strong>AEMET OpenData API</strong> policy to no more than 40 connections per minute per API key.</li>
-<li>The minimum <strong>R</strong> version is now &gt;= 4.1.0.</li>
+<li>
+<strong>climaemet</strong> now requires <strong>R</strong> 4.1.0 or later.</li>
 <li>Documentation and tests were updated.</li>
 </ul></div>
     <div class="section level2">
@@ -95,7 +96,8 @@
 <code>aemet_munic</code> was updated with January 2025 data.</li>
 <li>
 <code><a href="../reference/ggwindrose.html">ggwindrose()</a></code> now uses <code><a href="https://ggplot2.tidyverse.org/reference/coord_radial.html" class="external-link">ggplot2::coord_radial()</a></code> instead of <code><a href="https://ggplot2.tidyverse.org/reference/coord_radial.html" class="external-link">ggplot2::coord_polar()</a></code> and gains the <code>stack_reverse</code> argument to change the order of the stacks on each petal (see <a href="https://github.com/rOpenSpain/climaemet/issues/72" class="external-link">#72</a>).</li>
-<li>The minimum required <strong>ggplot2</strong> version is now &gt;= 3.5.0 because <code><a href="../reference/ggwindrose.html">ggwindrose()</a></code> now uses <code><a href="https://ggplot2.tidyverse.org/reference/coord_radial.html" class="external-link">ggplot2::coord_radial()</a></code>.</li>
+<li>
+<code><a href="../reference/ggwindrose.html">ggwindrose()</a></code> now requires <strong>ggplot2</strong> 3.5.0 or later for <code><a href="https://ggplot2.tidyverse.org/reference/coord_radial.html" class="external-link">ggplot2::coord_radial()</a></code>.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.4.1" id="climaemet-141">climaemet 1.4.1<a class="anchor" aria-label="anchor" href="#climaemet-141"></a></h2><p class="text-muted">CRAN release: 2025-03-25</p>
@@ -198,7 +200,7 @@
 <h3 id="internal-changes-1-0-0">Internal changes<a class="anchor" aria-label="anchor" href="#internal-changes-1-0-0"></a></h3>
 <ul><li>Code was optimized.</li>
 <li>Dependencies were reviewed.</li>
-<li>Palettes are now generated with <code>base::hcl.colors()</code> (base <strong>R</strong>).</li>
+<li>Palettes are now generated with <code><a href="https://rdrr.io/r/grDevices/palettes.html" class="external-link">grDevices::hcl.colors()</a></code> (base <strong>R</strong>).</li>
 </ul></div>
 </div>
     <div class="section level2">

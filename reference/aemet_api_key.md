@@ -1,7 +1,8 @@
-# Install an AEMET OpenData API key
+# Configure AEMET OpenData API keys
 
-Stores an AEMET OpenData API key on your local machine so it can be used
-without including it in your code.
+Sets one or more API keys for the current session. Set `install = TRUE`
+to save the keys in the package configuration directory for future
+sessions.
 
 ## Usage
 
@@ -19,8 +20,8 @@ aemet_api_key(apikey, overwrite = FALSE, install = FALSE)
 
 - overwrite:
 
-  A logical value. If `TRUE`, overwrites an existing `AEMET_API_KEY`
-  environment variable.
+  A logical value. If `TRUE` and `install = TRUE`, replaces the file
+  containing the saved API keys.
 
 - install:
 
@@ -33,11 +34,9 @@ aemet_api_key(apikey, overwrite = FALSE, install = FALSE)
 
 ## Details
 
-Alternatively, set the key for the current session with
-`Sys.setenv(AEMET_API_KEY = "Your_Key")`, equivalent to
-`install = FALSE`. To store it permanently, add
-`AEMET_API_KEY = "Your_Key"` to `.Renviron`, equivalent to
-`install = TRUE`.
+You can also set `AEMET_API_KEY` with
+[`Sys.setenv()`](https://rdrr.io/r/base/Sys.setenv.html) for the current
+session or add it to `.Renviron` for future sessions.
 
 You can pass multiple `apikey` values as a character vector, such as
 `c(api1, api2)`. In this case, multiple `AEMET_API_KEY` values are

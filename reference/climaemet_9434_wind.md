@@ -29,7 +29,7 @@ AEMET.
 - [`windrose_days()`](https://ropenspain.github.io/climaemet/reference/windrose_days.md)
   and
   [`windrose_period()`](https://ropenspain.github.io/climaemet/reference/windrose_period.md)
-  retrieve wind observations.
+  plot wind roses.
 
 - [`ggwindrose()`](https://ropenspain.github.io/climaemet/reference/ggwindrose.md)
   creates wind rose plots.

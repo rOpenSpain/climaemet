@@ -110,7 +110,7 @@
 extending-climaemet.qmd is generated from extending-climaemet.qmd.orig.
 Please edit that file.
 --><p><strong>climaemet</strong> provides functions for selected <a href="https://opendata.aemet.es/dist/index.html" class="external-link"><strong>AEMET OpenData API</strong> endpoints</a>. However, the package does not cover every endpoint.</p>
-<p><code><a href="../reference/get_data_aemet.html">get_data_aemet()</a></code> provides access to any <strong>AEMET OpenData API</strong> endpoint. Users must parse endpoint-specific results themselves.</p>
+<p>Use <code><a href="../reference/get_data_aemet.html">get_data_aemet()</a></code> for endpoints that return a data URL in <code>datos</code>. The function tries to convert JSON data to a tibble. The examples below show how to work with plain text and raw bytes.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ropenspain.github.io/climaemet/">climaemet</a></span><span class="op">)</span></span></code></pre></div>
 <section class="level2"><h2 id="retrieve-normalized-text">Retrieve normalized text<a class="anchor" aria-label="anchor" href="#retrieve-normalized-text"></a>

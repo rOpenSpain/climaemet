@@ -17,11 +17,12 @@ aemet_stations(verbose = FALSE, return_sf = FALSE)
 
 - return_sf:
 
-  A logical value. If `TRUE`, the function returns an
-  [`sf`](https://r-spatial.github.io/sf/reference/sf.html) spatial
-  object. If `FALSE` (the default), it returns a
-  [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html).
-  [sf](https://CRAN.R-project.org/package=sf) must be installed.
+  A logical value. If `TRUE`, attempts to convert the result to an
+  [`sf`](https://r-spatial.github.io/sf/reference/sf.html) object.
+  Returns a
+  [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html) if
+  [sf](https://CRAN.R-project.org/package=sf) is unavailable or
+  coordinates are missing.
 
 ## Value
 
@@ -86,7 +87,7 @@ stations
 
 # Cached during this R session.
 stations2 <- aemet_stations(verbose = TRUE)
-#> ℹ Loading "stations" from temporary cache file /tmp/Rtmpi0F94t/aemet_stations.rds, saved at 2026-12-27 18:52:26 UTC.
+#> ℹ Loading "stations" from temporary cache file /tmp/RtmpSUdlIk/aemet_stations.rds, saved at 2026-12-28 13:30:09 UTC.
 
 identical(stations, stations2)
 #> [1] TRUE

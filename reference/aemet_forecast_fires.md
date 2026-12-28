@@ -1,7 +1,6 @@
 # AEMET wildfire risk forecast
 
-Retrieves daily wildfire risk levels as either tabular data or a
-[`SpatRaster`](https://rspatial.github.io/terra/reference/rast.html).
+Retrieves daily wildfire risk forecasts or their metadata.
 
 ## Usage
 
@@ -38,8 +37,10 @@ aemet_forecast_fires(
 
 ## Value
 
-A [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html) or
-a [`SpatRaster`](https://rspatial.github.io/terra/reference/rast.html).
+A [`SpatRaster`](https://rspatial.github.io/terra/reference/rast.html)
+of daily wildfire risk levels. With `extract_metadata = TRUE`, returns a
+[tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html)
+describing the response fields.
 
 ## Details
 
@@ -80,7 +81,7 @@ aemet_forecast_fires(extract_metadata = TRUE)
 #>   <chr>                     <chr>       <chr>        <chr>   <chr>     <chr>    
 #> 1 Servicio de Aplicaciones… Mapa de ni… diario       image/… © AEMET.… https://…
 
-# Extract alerts.
+# Download the wildfire risk forecast.
 alerts <- aemet_forecast_fires()
 
 alerts
@@ -91,10 +92,10 @@ alerts
 #> coord. ref. : lon/lat WGS 84 (EPSG:4326)
 #> source(s)   : memory
 #> color table : 1, 2, 3, 4, 5, 6, 7, 8
-#> names       : 2026-12-26, 2026-12-27, 2026-12-28, 2026-12-29, 2026-12-30, 2026-12-31, ...
+#> names       : 2026-12-27, 2026-12-28, 2026-12-29, 2026-12-30, 2026-12-31, 2027-01-01, ...
 #> min values  :   Very low,   Very low,   Very low,   Very low,   Very low,   Very low, ...
-#> max values  :       High,  Very high,   Moderate,   Moderate,       High,       High, ...
-#> time (days) : 2026-12-26 to 2027-01-02 (8 steps)
+#> max values  :  Very high,   Moderate,   Moderate,   Moderate,   Moderate,   Moderate, ...
+#> time (days) : 2026-12-27 to 2027-01-03 (8 steps)
 
 # Plot the raster.
 library(terra)

@@ -106,7 +106,7 @@
 
 
 
-    <p><strong>climaemet</strong> retrieves data from weather stations available through the <a href="https://opendata.aemet.es/centrodedescargas/inicio" class="external-link"><strong>AEMET OpenData API</strong></a>. For spatial analysis and visualization, we extend point observations across Spain. This article interpolates climatology values using <a href="https://docs.qgis.org/3.16/en/docs/gentle_gis_introduction/spatial_analysis_interpolation.html" class="external-link">spatial interpolation</a>, which is the process of using points with known values to estimate values at unobserved locations.</p>
+    <p><strong>climaemet</strong> retrieves data from weather stations available through the <a href="https://opendata.aemet.es/centrodedescargas/inicio" class="external-link"><strong>AEMET OpenData API</strong></a>. We use <a href="https://docs.qgis.org/3.16/en/docs/gentle_gis_introduction/spatial_analysis_interpolation.html" class="external-link">spatial interpolation</a> to estimate daily mean temperatures between weather stations in Spain.</p>
 <section class="level2"><h2 id="initial-configuration">Initial configuration<a class="anchor" aria-label="anchor" href="#initial-configuration"></a>
 </h2>
 <p>For this analysis, we need the following packages:</p>
@@ -124,7 +124,7 @@
 </div>
 </section><section class="level2"><h2 id="retrieve-data">Retrieve data<a class="anchor" aria-label="anchor" href="#retrieve-data"></a>
 </h2>
-<p>We use daily climatology values for winter 2020–2021 in Spain. In the first half of January, <a href="https://en.wikipedia.org/wiki/Storm_Filomena" class="external-link">Storm Filomena</a> brought unusually heavy snowfall to parts of Spain, with Madrid recording its heaviest snowfall since 1971. The interpolation illustrates temperature patterns during this period.</p>
+<p>We use daily mean temperatures in Spain for winter 2020–2021. In the first half of January, <a href="https://en.wikipedia.org/wiki/Storm_Filomena" class="external-link">Storm Filomena</a> brought unusually heavy snowfall to parts of Spain, with Madrid recording its heaviest snowfall since 1971. The interpolation illustrates temperature patterns during this period.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">clim_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aemet_daily.html">aemet_daily_clim</a></span><span class="op">(</span></span>
@@ -203,10 +203,10 @@ Figure 1: AEMET stations in Spain (excl. Canary Islands)
 <span><span class="co">#&gt; [1] "+proj=utm +zone=30 +ellps=GRS80 +units=m +no_defs"</span></span></code></pre></div>
 </div>
 <p>Create a regular grid with <strong>terra</strong>. The grid contains equally spaced cells across the bounding box of Spain.</p>
-<p>Here we use a resolution of 5,000 m, so the grid cells are 5 by 5 km (25 square km):</p>
+<p>Each grid cell measures 5 km × 5 km and covers 25 km².</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Create a 5 by 5 km grid (25 square km).</span></span>
+<code class="sourceCode R"><span><span class="co"># Create a grid with 5 km × 5 km cells (25 km² each).</span></span>
 <span></span>
 <span><span class="va">grd</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/rast.html" class="external-link">rast</a></span><span class="op">(</span><span class="va">ccaa_utm</span>, res <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5000</span>, <span class="fl">5000</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
@@ -375,9 +375,9 @@ Figure 4: Temperatures (selected)
 <div class="cell">
 <div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Extend and animate the results.</span></span>
-<span><span class="co"># Create GIF.</span></span>
+<span><span class="co"># Prepare the animation frames.</span></span>
 <span></span>
-<span><span class="co"># Use a common scale from all observed values in each layer.</span></span>
+<span><span class="co"># Use the range of estimated temperatures across all dates for the color scale.</span></span>
 <span><span class="va">allvalues</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/values.html" class="external-link">values</a></span><span class="op">(</span><span class="va">interp_rast</span>, mat <span class="op">=</span> <span class="cn">FALSE</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">min_temp2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">floor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="va">allvalues</span><span class="op">)</span><span class="op">)</span></span>
@@ -387,7 +387,7 @@ Figure 4: Temperatures (selected)
 <span><span class="va">all_layers</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">interp_rast</span><span class="op">)</span></span>
 <span></span>
 <span><span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_along</a></span><span class="op">(</span><span class="va">all_layers</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="co"># Create a GIF for each date.</span></span>
+<span>  <span class="co"># Save one PNG frame per date.</span></span>
 <span>  <span class="va">this</span> <span class="op">&lt;-</span> <span class="va">all_layers</span><span class="op">[</span><span class="va">i</span><span class="op">]</span></span>
 <span>  <span class="va">interp_rast_day</span> <span class="op">&lt;-</span> <span class="va">interp_rast</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/all_of.html" class="external-link">all_of</a></span><span class="op">(</span><span class="va">this</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>

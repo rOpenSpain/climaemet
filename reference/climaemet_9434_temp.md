@@ -27,7 +27,7 @@ AEMET.
 ## See also
 
 - [`climatestripes_station()`](https://ropenspain.github.io/climaemet/reference/climatestripes_station.md)
-  retrieves annual temperature data.
+  plots warming stripes.
 
 - [`ggstripes()`](https://ropenspain.github.io/climaemet/reference/ggstripes.md)
   creates warming stripe plots.

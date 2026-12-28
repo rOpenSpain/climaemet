@@ -17,11 +17,12 @@ aemet_beaches(verbose = FALSE, return_sf = FALSE)
 
 - return_sf:
 
-  A logical value. If `TRUE`, the function returns an
-  [`sf`](https://r-spatial.github.io/sf/reference/sf.html) spatial
-  object. If `FALSE` (the default), it returns a
-  [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html).
-  [sf](https://CRAN.R-project.org/package=sf) must be installed.
+  A logical value. If `TRUE`, attempts to convert the result to an
+  [`sf`](https://r-spatial.github.io/sf/reference/sf.html) object.
+  Returns a
+  [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html) if
+  [sf](https://CRAN.R-project.org/package=sf) is unavailable or
+  coordinates are missing.
 
 ## Value
 
@@ -67,7 +68,7 @@ beaches
 
 # Cached during this R session.
 beaches2 <- aemet_beaches(verbose = TRUE)
-#> ℹ Loading "beaches" from temporary cache file /tmp/Rtmpi0F94t/aemet_beaches.rds, saved at 2026-12-27 18:51:38 UTC.
+#> ℹ Loading "beaches" from temporary cache file /tmp/RtmpSUdlIk/aemet_beaches.rds, saved at 2026-12-28 13:29:19 UTC.
 
 identical(beaches, beaches2)
 #> [1] FALSE

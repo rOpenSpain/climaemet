@@ -47,7 +47,7 @@ CRAN release: 2026-01-11
   to manage API calls. The rate is strictly limited by the **AEMET
   OpenData API** policy to no more than 40 connections per minute per
   API key.
-- The minimum **R** version is now \>= 4.1.0.
+- **climaemet** now requires **R** 4.1.0 or later.
 - Documentation and tests were updated.
 
 ## climaemet 1.4.2
@@ -65,9 +65,8 @@ CRAN release: 2025-06-25
   and gains the `stack_reverse` argument to change the order of the
   stacks on each petal (see
   [\#72](https://github.com/rOpenSpain/climaemet/issues/72)).
-- The minimum required **ggplot2** version is now \>= 3.5.0 because
-  [`ggwindrose()`](https://ropenspain.github.io/climaemet/reference/ggwindrose.md)
-  now uses
+- [`ggwindrose()`](https://ropenspain.github.io/climaemet/reference/ggwindrose.md)
+  now requires **ggplot2** 3.5.0 or later for
   [`ggplot2::coord_radial()`](https://ggplot2.tidyverse.org/reference/coord_radial.html).
 
 ## climaemet 1.4.1
@@ -234,7 +233,9 @@ CRAN release: 2021-09-16
 
 - Code was optimized.
 - Dependencies were reviewed.
-- Palettes are now generated with `base::hcl.colors()` (base **R**).
+- Palettes are now generated with
+  [`grDevices::hcl.colors()`](https://rdrr.io/r/grDevices/palettes.html)
+  (base **R**).
 
 ## climaemet 0.2.0
 

@@ -2,12 +2,10 @@
 
 **climaemet** retrieves data from weather stations available through the
 [**AEMET OpenData
-API**](https://opendata.aemet.es/centrodedescargas/inicio). For spatial
-analysis and visualization, we extend point observations across Spain.
-This article interpolates climatology values using [spatial
-interpolation](https://docs.qgis.org/3.16/en/docs/gentle_gis_introduction/spatial_analysis_interpolation.html),
-which is the process of using points with known values to estimate
-values at unobserved locations.
+API**](https://opendata.aemet.es/centrodedescargas/inicio). We use
+[spatial
+interpolation](https://docs.qgis.org/3.16/en/docs/gentle_gis_introduction/spatial_analysis_interpolation.html)
+to estimate daily mean temperatures between weather stations in Spain.
 
 ## Initial configuration
 
@@ -28,7 +26,7 @@ library(gifski) # Create an animation
 
 ## Retrieve data
 
-We use daily climatology values for winter 2020–2021 in Spain. In the
+We use daily mean temperatures in Spain for winter 2020–2021. In the
 first half of January, [Storm
 Filomena](https://en.wikipedia.org/wiki/Storm_Filomena) brought
 unusually heavy snowfall to parts of Spain, with Madrid recording its
@@ -147,12 +145,11 @@ st_crs(ccaa_utm)$proj4string
 Create a regular grid with **terra**. The grid contains equally spaced
 cells across the bounding box of Spain.
 
-Here we use a resolution of 5,000 m, so the grid cells are 5 by 5 km (25
-square km):
+Each grid cell measures 5 km × 5 km and covers 25 km².
 
 ``` r
 
-# Create a 5 by 5 km grid (25 square km).
+# Create a grid with 5 km × 5 km cells (25 km² each).
 
 grd <- rast(ccaa_utm, res = c(5000, 5000))
 
@@ -334,9 +331,9 @@ combine the PNG files into a GIF with **gifski**.
 ``` r
 
 # Extend and animate the results.
-# Create GIF.
+# Prepare the animation frames.
 
-# Use a common scale from all observed values in each layer.
+# Use the range of estimated temperatures across all dates for the color scale.
 allvalues <- values(interp_rast, mat = FALSE, na.rm = TRUE)
 
 min_temp2 <- floor(min(allvalues))
@@ -346,7 +343,7 @@ max_temp2 <- ceiling(max(allvalues))
 all_layers <- names(interp_rast)
 
 for (i in seq_along(all_layers)) {
-  # Create a GIF for each date.
+  # Save one PNG frame per date.
   this <- all_layers[i]
   interp_rast_day <- interp_rast |> select(all_of(this))
 

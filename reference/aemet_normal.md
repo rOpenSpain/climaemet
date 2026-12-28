@@ -26,9 +26,9 @@ aemet_normal_clim_all(
 
 - station:
 
-  A character vector of station identifiers (see
-  [`aemet_stations()`](https://ropenspain.github.io/climaemet/reference/aemet_stations.md))
-  or `"all"` for all stations.
+  A character vector of station identifiers. See
+  [`aemet_stations()`](https://ropenspain.github.io/climaemet/reference/aemet_stations.md).
+  Use `aemet_normal_clim_all()` for all stations.
 
 - verbose:
 
@@ -37,11 +37,12 @@ aemet_normal_clim_all(
 
 - return_sf:
 
-  A logical value. If `TRUE`, the function returns an
-  [`sf`](https://r-spatial.github.io/sf/reference/sf.html) spatial
-  object. If `FALSE` (the default), it returns a
-  [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html).
-  [sf](https://CRAN.R-project.org/package=sf) must be installed.
+  A logical value. If `TRUE`, attempts to convert the result to an
+  [`sf`](https://r-spatial.github.io/sf/reference/sf.html) object.
+  Returns a
+  [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html) if
+  [sf](https://CRAN.R-project.org/package=sf) is unavailable or
+  coordinates are missing.
 
 - extract_metadata:
 
@@ -52,9 +53,8 @@ aemet_normal_clim_all(
 
 - progress:
 
-  A logical value. If `TRUE`, displays a
-  [`cli::cli_progress_bar()`](https://cli.r-lib.org/reference/cli_progress_bar.html)
-  unless `verbose = TRUE`.
+  A logical value. If `TRUE`, displays a progress bar in a dynamic
+  terminal when `verbose = FALSE`.
 
 ## Value
 

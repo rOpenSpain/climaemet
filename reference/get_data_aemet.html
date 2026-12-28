@@ -84,7 +84,8 @@ tibble when possible."><meta property="og:image" content="https://ropenspain.git
 
 
 <dl><dt id="arg-apidest">apidest<a class="anchor" aria-label="anchor" href="#arg-apidest"></a></dt>
-<dd><p>A character string containing the destination URL. See
+<dd><p>The endpoint path relative to the AEMET OpenData base URL,
+starting with <code>/api/</code>. See
 <a href="https://opendata.aemet.es/dist/index.html" class="external-link">https://opendata.aemet.es/dist/index.html</a>.</p></dd>
 
 
@@ -95,9 +96,11 @@ exchange between the client and server.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A <a href="https://tibble.tidyverse.org/reference/tbl_df-class.html" class="external-link">tibble</a> when possible, otherwise a <a href="https://rdrr.io/r/base/raw.html" class="external-link">raw</a>
-vector or a <a href="https://rdrr.io/r/base/character.html" class="external-link">character</a> string as provided by
-<code><a href="https://httr2.r-lib.org/reference/resp_body_raw.html" class="external-link">httr2::resp_body_raw()</a></code> or <code><a href="https://httr2.r-lib.org/reference/resp_body_raw.html" class="external-link">httr2::resp_body_string()</a></code>.</p>
+    <p>A <a href="https://tibble.tidyverse.org/reference/tbl_df-class.html" class="external-link">tibble</a> when conversion succeeds. Otherwise, the result
+is a <a href="https://rdrr.io/r/base/raw.html" class="external-link">raw</a> vector or a <a href="https://rdrr.io/r/base/character.html" class="external-link">character</a> string.
+The result is <code>NULL</code> if the initial response lacks the requested link,
+the final response has no body or the API reports a failure that the
+package handles without raising an error.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

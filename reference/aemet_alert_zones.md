@@ -22,11 +22,12 @@ Annex 2 and Annex 3 documents, linked from that page.
 
 - return_sf:
 
-  A logical value. If `TRUE`, the function returns an
-  [`sf`](https://r-spatial.github.io/sf/reference/sf.html) spatial
-  object. If `FALSE` (the default), it returns a
-  [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html).
-  [sf](https://CRAN.R-project.org/package=sf) must be installed.
+  A logical value. If `TRUE`, attempts to convert the result to an
+  [`sf`](https://r-spatial.github.io/sf/reference/sf.html) object.
+  Returns a
+  [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html) if
+  [sf](https://CRAN.R-project.org/package=sf) is unavailable or
+  coordinates are missing.
 
 ## Value
 
@@ -79,7 +80,7 @@ alert_zones
 
 # Cached during this R session.
 alert_zones2 <- aemet_alert_zones(verbose = TRUE)
-#> ℹ Loading "alert zones" from temporary cache file /tmp/Rtmpi0F94t/aemet_alert_zones.gpkg, saved at 2026-12-27 18:51:34 UTC.
+#> ℹ Loading "alert zones" from temporary cache file /tmp/RtmpSUdlIk/aemet_alert_zones.gpkg, saved at 2026-12-28 13:29:14 UTC.
 
 identical(alert_zones, alert_zones2)
 #> [1] TRUE

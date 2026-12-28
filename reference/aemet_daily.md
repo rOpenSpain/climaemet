@@ -1,4 +1,4 @@
-# Daily and annual climatology values
+# Daily climatology values for a date range
 
 Retrieves climatology values for one station or all available stations.
 `aemet_daily_period()` and `aemet_daily_period_all()` are shortcuts for
@@ -47,7 +47,7 @@ aemet_daily_period_all(
 
 - start, end:
 
-  Character strings containing the start and end dates. See **Details**.
+  The first and last dates or years to retrieve. See **Details**.
 
 - verbose:
 
@@ -56,11 +56,12 @@ aemet_daily_period_all(
 
 - return_sf:
 
-  A logical value. If `TRUE`, the function returns an
-  [`sf`](https://r-spatial.github.io/sf/reference/sf.html) spatial
-  object. If `FALSE` (the default), it returns a
-  [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html).
-  [sf](https://CRAN.R-project.org/package=sf) must be installed.
+  A logical value. If `TRUE`, attempts to convert the result to an
+  [`sf`](https://r-spatial.github.io/sf/reference/sf.html) object.
+  Returns a
+  [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html) if
+  [sf](https://CRAN.R-project.org/package=sf) is unavailable or
+  coordinates are missing.
 
 - extract_metadata:
 
@@ -71,9 +72,8 @@ aemet_daily_period_all(
 
 - progress:
 
-  A logical value. If `TRUE`, displays a
-  [`cli::cli_progress_bar()`](https://cli.r-lib.org/reference/cli_progress_bar.html)
-  unless `verbose = TRUE`.
+  A logical value. If `TRUE`, displays a progress bar in a dynamic
+  terminal when `verbose = FALSE`.
 
 ## Value
 
@@ -85,9 +85,8 @@ an [`sf`](https://r-spatial.github.io/sf/reference/sf.html) object.
 For `aemet_daily_clim()`, `start` and `end` must be `Date` objects or
 strings in `YYYY-MM-DD` format, such as `"2020-12-31"`, that can be
 coerced with [`as.Date()`](https://rdrr.io/r/base/as.Date.html). For
-`aemet_daily_period()` and `aemet_daily_period_all()`, they must be
-strings representing the years to extract, such as `"2018"` and
-`"2020"`.
+`aemet_daily_period()` and `aemet_daily_period_all()`, supply numeric
+years such as `2018` and `2020`.
 
 ## API key
 
@@ -115,35 +114,35 @@ Climatology:
 library(dplyr)
 obs <- aemet_daily_clim(c("9434", "3195"))
 glimpse(obs)
-#> Rows: 10
+#> Rows: 8
 #> Columns: 27
-#> $ fecha       <date> 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23, 2026-12-2…
-#> $ indicativo  <chr> "9434", "9434", "9434", "9434", "9434", "3195", "3195", "3…
+#> $ fecha       <date> 2026-12-21, 2026-12-22, 2026-12-23, 2026-12-24, 2026-12-2…
+#> $ indicativo  <chr> "9434", "9434", "9434", "9434", "3195", "3195", "3195", "3…
 #> $ nombre      <chr> "ZARAGOZA, AEROPUERTO", "ZARAGOZA, AEROPUERTO", "ZARAGOZA,…
-#> $ provincia   <chr> "ZARAGOZA", "ZARAGOZA", "ZARAGOZA", "ZARAGOZA", "ZARAGOZA"…
-#> $ altitud     <dbl> 249, 249, 249, 249, 249, 667, 667, 667, 667, 667
-#> $ tmed        <dbl> 10.6, 9.4, 9.1, 9.4, 10.6, 8.3, 7.1, 8.6, 7.4, 7.9
-#> $ prec        <chr> "Ip", "2,4", "0,4", "0,0", "0,0", "0,0", "0,0", "0,0", "0,…
-#> $ tmin        <dbl> 8.0, 7.5, 6.9, 6.5, 4.6, 4.9, 5.4, 5.7, 3.6, 2.7
-#> $ horatmin    <time> 23:20:00, 20:40:00, 22:00:00, 06:00:00, 23:40:00, 01:50:00…
-#> $ tmax        <dbl> 13.3, 11.4, 11.3, 12.3, 16.7, 11.7, 8.8, 11.4, 11.2, 13.1
-#> $ horatmax    <time> 11:30:00, 23:30:00, 00:00:00, 15:00:00, 14:30:00, 13:00:00…
-#> $ dir         <chr> "27", "27", "30", "31", "30", "26", "28", "32", "18", "03"
-#> $ velmedia    <dbl> 6.7, 4.7, 9.2, 7.5, 3.3, 4.4, 2.5, 4.7, 1.1, 1.1
-#> $ racha       <dbl> 19.4, 13.6, 18.9, 16.4, 9.4, 15.0, 10.3, 13.9, 4.7, 4.4
-#> $ horaracha   <time> 00:10:00, 23:40:00, 12:00:00, 02:50:00, 01:00:00, 10:50:00…
-#> $ sol         <dbl> 3.8, 0.1, 7.8, 7.1, 8.7, NA, NA, NA, NA, NA
-#> $ presMax     <dbl> 987.9, 989.2, 992.7, 1000.6, 1002.8, 943.9, 944.6, 947.0,…
-#> $ horaPresMax <dbl> 24, 10, 24, 24, 10, 23, 11, 24, 23, 23
-#> $ presMin     <dbl> 971.6, 981.0, 978.9, 992.5, 999.4, 931.2, 939.4, 935.5, 94…
-#> $ horaPresMin <chr> "Varias", "24", "02", "03", "15", "02", "24", "06", "00",…
-#> $ hrMedia     <dbl> 70, 74, 72, 78, 67, 65, 77, 55, 74, 74
-#> $ hrMax       <dbl> 82, 84, 92, 88, 91, 92, 93, 94, 87, 95
-#> $ horaHrMax   <chr> "08:20", "14:10", "04:00", "Varias", "22:50", "05:20", "23…
-#> $ hrMin       <dbl> 54, 57, 62, 68, 41, 52, 64, 43, 60, 46
-#> $ horaHrMin   <chr> "11:50", "10:30", "13:30", "15:00", "14:00", "14:30", "00:…
-#> $ pintMax     <dbl> 1.2, 1.2, 6.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
-#> $ horaPIntMax <time> 06:48:00, 13:30:00, 03:28:00,       NA,       NA,       NA…
+#> $ provincia   <chr> "ZARAGOZA", "ZARAGOZA", "ZARAGOZA", "ZARAGOZA", "MADRID", …
+#> $ altitud     <dbl> 249, 249, 249, 249, 667, 667, 667, 667
+#> $ tmed        <dbl> 9.4, 9.1, 9.4, 10.6, 7.1, 8.6, 7.4, 7.9
+#> $ prec        <dbl> 2.4, 0.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+#> $ tmin        <dbl> 7.5, 6.9, 6.5, 4.6, 5.4, 5.7, 3.6, 2.7
+#> $ horatmin    <time> 20:40:00, 22:00:00, 06:00:00, 23:40:00, 06:00:00, 23:59:00…
+#> $ tmax        <dbl> 11.4, 11.3, 12.3, 16.7, 8.8, 11.4, 11.2, 13.1
+#> $ horatmax    <time> 23:30:00, 00:00:00, 15:00:00, 14:30:00, 14:40:00, 13:20:00…
+#> $ dir         <chr> "27", "30", "31", "30", "28", "32", "18", "03"
+#> $ velmedia    <dbl> 4.7, 9.2, 7.5, 3.3, 2.5, 4.7, 1.1, 1.1
+#> $ racha       <dbl> 13.6, 18.9, 16.4, 9.4, 10.3, 13.9, 4.7, 4.4
+#> $ horaracha   <time> 23:40:00, 12:00:00, 02:50:00, 01:00:00, 00:20:00, 07:40:00…
+#> $ sol         <dbl> 0.1, 7.8, 7.1, 8.7, NA, NA, NA, NA
+#> $ presMax     <dbl> 989.2, 992.7, 1000.6, 1002.8, 944.6, 947.0, 954.1, 955.4
+#> $ horaPresMax <dbl> 10, 24, 24, 10, 11, 24, 23, 23
+#> $ presMin     <dbl> 981.0, 978.9, 992.5, 999.4, 939.4, 935.5, 946.9, 953.5
+#> $ horaPresMin <chr> "24", "02", "03", "15", "24", "06", "00", "Varias"
+#> $ hrMedia     <dbl> 74, 72, 78, 67, 77, 55, 74, 74
+#> $ hrMax       <dbl> 84, 92, 88, 91, 93, 94, 87, 95
+#> $ horaHrMax   <chr> "14:10", "04:00", "Varias", "22:50", "23:40", "Varias", "2…
+#> $ hrMin       <dbl> 57, 62, 68, 41, 64, 43, 60, 46
+#> $ horaHrMin   <chr> "10:30", "13:30", "15:00", "14:00", "00:10", "13:00", "Va…
+#> $ pintMax     <dbl> 1.2, 6.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+#> $ horaPIntMax <time> 13:30:00, 03:28:00,       NA,       NA,       NA,       NA…
 
 # Metadata.
 meta <- aemet_daily_clim(c("9434", "3195"), extract_metadata = TRUE)

@@ -38,7 +38,7 @@ climatological normals.
 - [`aemet_daily_clim()`](https://ropenspain.github.io/climaemet/reference/aemet_daily.md)
   [`aemet_daily_period()`](https://ropenspain.github.io/climaemet/reference/aemet_daily.md)
   [`aemet_daily_period_all()`](https://ropenspain.github.io/climaemet/reference/aemet_daily.md)
-  : Daily and annual climatology values
+  : Daily climatology values for a date range
 - [`aemet_extremes_clim()`](https://ropenspain.github.io/climaemet/reference/aemet_extremes_clim.md)
   : Extreme values for a station
 - [`aemet_monthly_clim()`](https://ropenspain.github.io/climaemet/reference/aemet_monthly.md)
@@ -73,7 +73,7 @@ Configure authentication and query AEMET OpenData API endpoints.
 Install, detect and inspect AEMET OpenData API keys.
 
 - [`aemet_api_key()`](https://ropenspain.github.io/climaemet/reference/aemet_api_key.md)
-  : Install an AEMET OpenData API key
+  : Configure AEMET OpenData API keys
 - [`aemet_detect_api_key()`](https://ropenspain.github.io/climaemet/reference/aemet_detect_api_key.md)
   [`aemet_show_api_key()`](https://ropenspain.github.io/climaemet/reference/aemet_detect_api_key.md)
   : Check for an AEMET OpenData API key

@@ -1,9 +1,8 @@
 # Plot warming stripes
 
 Plots warming stripes with
-[ggplot2](https://CRAN.R-project.org/package=ggplot2). These graphics
-represent temperature change at a location over at least 70 years. Each
-stripe shows the annual average temperature at that station.
+[ggplot2](https://CRAN.R-project.org/package=ggplot2). Each stripe shows
+the mean temperature at the station for one year.
 
 ## Usage
 
@@ -45,8 +44,7 @@ ggstripes(
 
 - ...:
 
-  Further arguments passed to
-  [`ggplot2::theme()`](https://ggplot2.tidyverse.org/reference/theme.html).
+  Additional arguments are ignored.
 
 ## Value
 
@@ -62,8 +60,6 @@ possible. For more details, see
 
 ## See also
 
-[`ggplot2::theme()`](https://ggplot2.tidyverse.org/reference/theme.html)
-for additional arguments to `ggstripes()` and
 [climaemet_9434_temp](https://ropenspain.github.io/climaemet/reference/climaemet_9434_temp.md).
 
 Warming stripes:

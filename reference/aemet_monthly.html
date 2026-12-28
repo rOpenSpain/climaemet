@@ -121,9 +121,9 @@ exchange between the client and server.</p></dd>
 
 
 <dt id="arg-return-sf">return_sf<a class="anchor" aria-label="anchor" href="#arg-return-sf"></a></dt>
-<dd><p>A logical value. If <code>TRUE</code>, the function returns an
-<code><a href="https://r-spatial.github.io/sf/reference/sf.html" class="external-link">sf</a></code> spatial object. If <code>FALSE</code> (the default), it
-returns a <a href="https://tibble.tidyverse.org/reference/tbl_df-class.html" class="external-link">tibble</a>. <a href="https://CRAN.R-project.org/package=sf" class="external-link"><span class="pkg">sf</span></a> must be installed.</p></dd>
+<dd><p>A logical value. If <code>TRUE</code>, attempts to convert the result
+to an <code><a href="https://r-spatial.github.io/sf/reference/sf.html" class="external-link">sf</a></code> object. Returns a <a href="https://tibble.tidyverse.org/reference/tbl_df-class.html" class="external-link">tibble</a> if
+<a href="https://CRAN.R-project.org/package=sf" class="external-link"><span class="pkg">sf</span></a> is unavailable or coordinates are missing.</p></dd>
 
 
 <dt id="arg-extract-metadata">extract_metadata<a class="anchor" aria-label="anchor" href="#arg-extract-metadata"></a></dt>
@@ -133,8 +133,8 @@ returns a <a href="https://tibble.tidyverse.org/reference/tbl_df-class.html" cla
 
 
 <dt id="arg-progress">progress<a class="anchor" aria-label="anchor" href="#arg-progress"></a></dt>
-<dd><p>A logical value. If <code>TRUE</code>, displays a
-<code><a href="https://cli.r-lib.org/reference/cli_progress_bar.html" class="external-link">cli::cli_progress_bar()</a></code> unless <code>verbose = TRUE</code>.</p></dd>
+<dd><p>A logical value. If <code>TRUE</code>, displays a progress bar in a
+dynamic terminal when <code>verbose = FALSE</code>.</p></dd>
 
 
 <dt id="arg-start">start<a class="anchor" aria-label="anchor" href="#arg-start"></a></dt>

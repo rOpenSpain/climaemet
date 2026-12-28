@@ -20,8 +20,8 @@ get_metadata_aemet(apidest, verbose = FALSE)
 
 - apidest:
 
-  A character string containing the destination URL. See
-  <https://opendata.aemet.es/dist/index.html>.
+  The endpoint path relative to the AEMET OpenData base URL, starting
+  with `/api/`. See <https://opendata.aemet.es/dist/index.html>.
 
 - verbose:
 
@@ -31,12 +31,12 @@ get_metadata_aemet(apidest, verbose = FALSE)
 ## Value
 
 A [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html)
-when possible, otherwise a [raw](https://rdrr.io/r/base/raw.html) vector
-or a [character](https://rdrr.io/r/base/character.html) string as
-provided by
-[`httr2::resp_body_raw()`](https://httr2.r-lib.org/reference/resp_body_raw.html)
-or
-[`httr2::resp_body_string()`](https://httr2.r-lib.org/reference/resp_body_raw.html).
+when conversion succeeds. Otherwise, the result is a
+[raw](https://rdrr.io/r/base/raw.html) vector or a
+[character](https://rdrr.io/r/base/character.html) string. The result is
+`NULL` if the initial response lacks the requested link, the final
+response has no body or the API reports a failure that the package
+handles without raising an error.
 
 ## See also
 

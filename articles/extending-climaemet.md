@@ -4,9 +4,11 @@
 endpoints](https://opendata.aemet.es/dist/index.html). However, the
 package does not cover every endpoint.
 
+Use
 [`get_data_aemet()`](https://ropenspain.github.io/climaemet/reference/get_data_aemet.md)
-provides access to any **AEMET OpenData API** endpoint. Users must parse
-endpoint-specific results themselves.
+for endpoints that return a data URL in `datos`. The function tries to
+convert JSON data to a tibble. The examples below show how to work with
+plain text and raw bytes.
 
 ``` r
 

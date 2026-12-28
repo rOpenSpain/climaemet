@@ -42,11 +42,12 @@ documentation.
 
 - return_sf:
 
-  A logical value. If `TRUE`, the function returns an
-  [`sf`](https://r-spatial.github.io/sf/reference/sf.html) spatial
-  object. If `FALSE` (the default), it returns a
-  [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html).
-  [sf](https://CRAN.R-project.org/package=sf) must be installed.
+  A logical value. If `TRUE`, attempts to convert the result to an
+  [`sf`](https://r-spatial.github.io/sf/reference/sf.html) object.
+  Returns a
+  [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html) if
+  [sf](https://CRAN.R-project.org/package=sf) is unavailable or
+  coordinates are missing.
 
 - extract_metadata:
 
@@ -57,14 +58,14 @@ documentation.
 
 - progress:
 
-  A logical value. If `TRUE`, displays a
-  [`cli::cli_progress_bar()`](https://cli.r-lib.org/reference/cli_progress_bar.html)
-  unless `verbose = TRUE`.
+  A logical value. If `TRUE`, displays a progress bar in a dynamic
+  terminal when `verbose = FALSE`.
 
 ## Value
 
 A [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html) or
 an [`sf`](https://r-spatial.github.io/sf/reference/sf.html) object.
+Returns `NULL` if there are no current alerts for the requested area.
 
 ## API key
 
@@ -131,7 +132,6 @@ alerts_north <- aemet_alerts(
   ccaa = c("Galicia", "Asturias", "Cantabria", "Euskadi"),
   return_sf = TRUE
 )
-#> ✔ No current alerts for the selected `ccaa` values.
 
 # Plot if there are alerts.
 if (inherits(alerts_north, "sf")) {
@@ -153,4 +153,9 @@ if (inherits(alerts_north, "sf")) {
       "rojo" = "red"
     ))
 }
+#> 
+#> Attaching package: ‘lubridate’
+#> The following objects are masked from ‘package:base’:
+#> 
+#>     date, intersect, setdiff, union
 ```

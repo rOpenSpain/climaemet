@@ -31,7 +31,7 @@ ggwindrose(
 
 - direction:
 
-  A numeric vector of wind directions.
+  Wind directions in degrees from 0 to 360 (numeric vector).
 
 - n_directions:
 
