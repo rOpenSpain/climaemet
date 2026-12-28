@@ -23,22 +23,22 @@ aemet_normal_clim_all(
 )
 }
 \arguments{
-\item{station}{A character vector of station identifiers (see
-\code{\link[=aemet_stations]{aemet_stations()}}) or \code{"all"} for all stations.}
+\item{station}{A character vector of station identifiers. See
+\code{\link[=aemet_stations]{aemet_stations()}}. Use \code{\link[=aemet_normal_clim_all]{aemet_normal_clim_all()}} for all stations.}
 
 \item{verbose}{A logical value. If \code{TRUE}, displays information about the
 exchange between the client and server.}
 
-\item{return_sf}{A logical value. If \code{TRUE}, the function returns an
-\code{\link[sf:st_sf]{sf}} spatial object. If \code{FALSE} (the default), it
-returns a \link[tibble:tbl_df]{tibble}. \CRANpkg{sf} must be installed.}
+\item{return_sf}{A logical value. If \code{TRUE}, attempts to convert the result
+to an \code{\link[sf:st_sf]{sf}} object. Returns a \link[tibble:tbl_df]{tibble} if
+\CRANpkg{sf} is unavailable or coordinates are missing.}
 
 \item{extract_metadata}{A logical value. If \code{TRUE}, returns a
 \link[tibble:tbl_df]{tibble} describing the response fields. See
 \code{\link[=get_metadata_aemet]{get_metadata_aemet()}}.}
 
-\item{progress}{A logical value. If \code{TRUE}, displays a
-\code{\link[cli:cli_progress_bar]{cli::cli_progress_bar()}} unless \code{verbose = TRUE}.}
+\item{progress}{A logical value. If \code{TRUE}, displays a progress bar in a
+dynamic terminal when \code{verbose = FALSE}.}
 }
 \value{
 A \link[tibble:tbl_df]{tibble} or an \code{\link[sf:st_sf]{sf}} object.

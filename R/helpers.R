@@ -107,6 +107,11 @@ last_day_of_year <- function(year = NULL) {
   date
 }
 
+#' Sort monthly records by date
+#'
+#' @param x Monthly records with a `fecha` column or `NULL`.
+#' @returns The input with zero-padded months sorted by date or `NULL`.
+#' @noRd
 aemet_hlp_order_monthly <- function(x) {
   if (is.null(x)) {
     return(NULL)
@@ -116,6 +121,13 @@ aemet_hlp_order_monthly <- function(x) {
   x[order(x$fecha), ]
 }
 
+#' Check that both years are numeric
+#'
+#' @param start The first year to retrieve.
+#' @param end The last year to retrieve.
+#' @param call The calling environment for error messages.
+#' @returns `TRUE` invisibly if both years are numeric.
+#' @noRd
 aemet_hlp_check_year_range <- function(start, end, call = rlang::caller_env()) {
   if (is.null(start)) {
     cli::cli_abort(
@@ -145,6 +157,13 @@ aemet_hlp_check_year_range <- function(start, end, call = rlang::caller_env()) {
   invisible(TRUE)
 }
 
+#' Check for a single logical value
+#'
+#' @param x The value to check.
+#' @param arg_name The argument name to display in errors.
+#' @param call The calling environment for error messages.
+#' @returns `TRUE` invisibly if the check succeeds.
+#' @noRd
 aemet_hlp_validate_logical <- function(
   x,
   arg_name,
@@ -162,6 +181,13 @@ aemet_hlp_validate_logical <- function(
   invisible(TRUE)
 }
 
+#' Join station coordinates and create point geometries
+#'
+#' @param x Station data keyed by `indicativo`.
+#' @param verbose Whether to display request details.
+#' @returns An [`sf`][sf::st_sf] object or the joined [tibble][tibble::tbl_df]
+#'   if \CRANpkg{sf} is unavailable or coordinates are missing.
+#' @noRd
 aemet_hlp_station_sf <- function(x, verbose) {
   sf_stations <- aemet_stations(verbose = verbose, return_sf = FALSE)
   sf_stations <- sf_stations[c("indicativo", "latitud", "longitud")]
@@ -170,10 +196,21 @@ aemet_hlp_station_sf <- function(x, verbose) {
   aemet_hlp_sf(x, "latitud", "longitud", verbose)
 }
 
+#' Pad integers with leading zeros
+#'
+#' @param x Integer values to format.
+#' @param width Minimum number of digits.
+#' @returns A character vector of padded values.
+#' @noRd
 aemet_hlp_pad_integer <- function(x, width) {
   sprintf(paste0("%0", width, "d"), as.numeric(x))
 }
 
+#' Name the environment variable for an API key
+#'
+#' @param x The position of the key, starting at 1.
+#' @returns `AEMET_API_KEY` for the first key or a numbered name for later keys.
+#' @noRd
 aemet_hlp_api_key_name <- function(x) {
   if (x == 1) {
     return("AEMET_API_KEY")
@@ -182,6 +219,14 @@ aemet_hlp_api_key_name <- function(x) {
   paste0("AEMET_API_KEY", aemet_hlp_pad_integer(x - 1, 2))
 }
 
+#' Combine records, remove duplicates and infer column types
+#'
+#' @param x A list of tables to combine.
+#' @param preserve Column names to leave unchanged.
+#' @param dec_mark The decimal separator.
+#' @param group_mark The thousands separator.
+#' @returns A [tibble][tibble::tbl_df].
+#' @noRd
 aemet_hlp_finalize <- function(
   x,
   preserve = "",
@@ -200,6 +245,14 @@ aemet_hlp_finalize <- function(
   )
 }
 
+#' Combine forecasts and pad location identifiers
+#'
+#' @param x A list of forecast tables.
+#' @param id_width Minimum number of digits in each identifier.
+#' @param preserve Column names to leave unchanged.
+#' @returns A [tibble][tibble::tbl_df] of distinct forecasts with padded
+#'   identifiers.
+#' @noRd
 aemet_hlp_finalize_forecast <- function(x, id_width, preserve) {
   x <- dplyr::bind_rows(x)
   x$id <- aemet_hlp_pad_integer(x$id, id_width)
@@ -208,10 +261,23 @@ aemet_hlp_finalize_forecast <- function(x, id_width, preserve) {
   aemet_hlp_guess(x, preserve = preserve)
 }
 
+#' Build the path for a local forecast
+#'
+#' @param type The forecast type used in the URL.
+#' @param id A municipality or beach identifier.
+#' @returns The endpoint path relative to the API base URL.
+#' @noRd
 aemet_endpoint_forecast <- function(type, id) {
   paste0("/api/prediccion/especifica/", type, "/", id)
 }
 
+#' Build the path for monthly and annual climate data
+#'
+#' @param start The first year to retrieve.
+#' @param end The last year to retrieve.
+#' @param station A station identifier.
+#' @returns The endpoint path relative to the API base URL.
+#' @noRd
 aemet_endpoint_monthly <- function(start, end, station) {
   paste0(
     "/api/valores/climatologicos/mensualesanuales/datos",
@@ -224,10 +290,20 @@ aemet_endpoint_monthly <- function(start, end, station) {
   )
 }
 
+#' Build the path for climatological normals
+#'
+#' @param station A station identifier.
+#' @returns The endpoint path relative to the API base URL.
+#' @noRd
 aemet_endpoint_normal <- function(station) {
   paste0("/api/valores/climatologicos/normales/estacion/", station)
 }
 
+#' Build the path for the latest observations
+#'
+#' @param station A station identifier. Use `"all"` for every station.
+#' @returns The endpoint path relative to the API base URL.
+#' @noRd
 aemet_endpoint_last_obs <- function(station) {
   if (station == "all") {
     return("/api/observacion/convencional/todas")
@@ -236,6 +312,13 @@ aemet_endpoint_last_obs <- function(station) {
   paste0("/api/observacion/convencional/datos/estacion/", station)
 }
 
+#' Build the path for daily climate data
+#'
+#' @param start The formatted start date.
+#' @param end The formatted end date.
+#' @param station A station identifier. Use `"all"` for every station.
+#' @returns The endpoint path relative to the API base URL.
+#' @noRd
 aemet_endpoint_daily <- function(start, end, station) {
   endpoint <- paste0(
     "/api/valores/climatologicos/diarios/datos/fechaini/",
@@ -251,6 +334,12 @@ aemet_endpoint_daily <- function(start, end, station) {
   }
 }
 
+#' Build the path for climatological extremes
+#'
+#' @param parameter The AEMET weather parameter code.
+#' @param station A station identifier.
+#' @returns The endpoint path relative to the API base URL.
+#' @noRd
 aemet_endpoint_extremes <- function(parameter, station) {
   paste0(
     "/api/valores/climatologicos",
@@ -261,6 +350,11 @@ aemet_endpoint_extremes <- function(parameter, station) {
   )
 }
 
+#' Resolve the all-stations selection
+#'
+#' @param x A vector of station identifiers.
+#' @returns `"all"` if present anywhere in the input or the original vector.
+#' @noRd
 aemet_hlp_match_all <- function(x) {
   if (any(x == "all")) {
     return("all")
@@ -269,15 +363,32 @@ aemet_hlp_match_all <- function(x) {
   x
 }
 
+#' Apply the configured request timeout
+#'
+#' @param req An [httr2::request] object.
+#' @returns The request with the `climaemet_timeout` option in seconds.
+#' @noRd
 aemet_hlp_req_timeout <- function(req) {
   httr2::req_timeout(req, getOption("climaemet_timeout", 60))
 }
 
+#' Create a request with the configured timeout
+#'
+#' @param url The destination URL.
+#' @returns An [httr2::request] object ready to configure or send.
+#' @noRd
 aemet_hlp_request <- function(url) {
   req <- httr2::request(url)
   aemet_hlp_req_timeout(req)
 }
 
+#' Locate cached data and its timestamp
+#'
+#' @param name The data file stem.
+#' @param ext The data file extension.
+#' @param date_name The timestamp file stem.
+#' @returns A named list with data and date paths in the session directory.
+#' @noRd
 aemet_hlp_cache_paths <- function(name, ext = "rds", date_name = name) {
   list(
     data = file.path(climaemet_tempdir(), paste0(name, ".", ext)),
@@ -285,10 +396,22 @@ aemet_hlp_cache_paths <- function(name, ext = "rds", date_name = name) {
   )
 }
 
+#' Locate the temporary directory for this session
+#'
+#' @returns The path returned by `tempdir()`.
+#' @noRd
 climaemet_tempdir <- function() {
   tempdir()
 }
 
+#' Read cached data and optionally report the save time
+#'
+#' @param paths Paths to the data and timestamp files.
+#' @param label A name for the cached data.
+#' @param verbose Whether to display the save time.
+#' @param read A function that reads the data file.
+#' @returns The cached object or `NULL` if the data file is absent.
+#' @noRd
 aemet_hlp_read_cache <- function(paths, label, verbose, read) {
   if (!file.exists(paths$data)) {
     return(NULL)
@@ -307,12 +430,25 @@ aemet_hlp_read_cache <- function(paths, label, verbose, read) {
   x
 }
 
+#' Cache an object and record the save time
+#'
+#' @param x The object to cache.
+#' @param paths Paths to the data and timestamp files.
+#' @param write A function that takes the object and its file path.
+#' @returns The input object invisibly.
+#' @noRd
 aemet_hlp_write_cache <- function(x, paths, write) {
   write(x, paths$data)
   saveRDS(Sys.time(), paths$date)
   invisible(x)
 }
 
+#' Fetch a forecast and report request errors
+#'
+#' @param id A municipality or beach identifier.
+#' @param fetch A function that retrieves the forecast for one identifier.
+#' @returns The forecast or `NULL` after a warning if the request fails.
+#' @noRd
 aemet_hlp_try_forecast <- function(id, fetch) {
   df <- try(fetch(id), silent = TRUE)
 
@@ -328,6 +464,14 @@ aemet_hlp_try_forecast <- function(id, fetch) {
   df
 }
 
+#' Fetch records in order with optional progress updates
+#'
+#' @param x Identifiers to process.
+#' @param fetch A function to call for each identifier.
+#' @param progress Whether to show progress in a dynamic terminal.
+#' @param verbose Whether to display request details.
+#' @returns A list of results in input order.
+#' @noRd
 aemet_hlp_fetch_loop <- function(x, fetch, progress, verbose) {
   progress <- isTRUE(progress) && !isTRUE(verbose) && cli::is_dynamic_tty()
 

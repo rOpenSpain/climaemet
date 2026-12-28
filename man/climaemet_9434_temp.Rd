@@ -25,7 +25,7 @@ data(climaemet_9434_temp)
 }
 \seealso{
 \itemize{
-\item \code{\link[=climatestripes_station]{climatestripes_station()}} retrieves annual temperature data.
+\item \code{\link[=climatestripes_station]{climatestripes_station()}} plots warming stripes.
 \item \code{\link[=ggstripes]{ggstripes()}} creates warming stripe plots.
 }
 

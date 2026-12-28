@@ -1,4 +1,8 @@
-# Add a delay based on the response header.
+#' Pause between requests based on the remaining quota
+#'
+#' @param counts The remaining request count from the response header.
+#' @returns `NULL` after any applicable delay.
+#' @noRd
 delay_aemet_api <- function(counts) {
   # Check remaining requests and delay to avoid API throttling.
   remain <- as.integer(counts)
@@ -17,9 +21,11 @@ delay_aemet_api <- function(counts) {
 
 #' Parse responses with misleading MIME types
 #'
-#' Handles JSON responses incorrectly labelled with the `"text/plain"` MIME
-#' type.
+#' Tries to parse JSON even when the server labels it as `text/plain`.
 #'
+#' @param resp An [httr2::response] object.
+#' @returns The parsed JSON value or the original response if the content type
+#'   is unsupported or parsing fails.
 #' @noRd
 try_parse_resp <- function(resp) {
   mime_data <- extract_content_type(resp)
@@ -65,8 +71,12 @@ try_parse_resp <- function(resp) {
 
 #' Extract the response code
 #'
-#' Extracts the response code when it is stored in the response body.
+#' Checks the `aemet_estado` header first, then the response body and finally
+#' the HTTP status.
 #'
+#' @param resp An [httr2::response] object.
+#' @returns A list containing `estado` when available or the numeric HTTP
+#'   status code otherwise.
 #' @noRd
 extract_resp_code <- function(resp) {
   # Look for messages in the header first.
@@ -93,6 +103,11 @@ extract_resp_code <- function(resp) {
   httr2::resp_status(resp)
 }
 
+#' Convert text using its inferred encoding
+#'
+#' @param txt Text from the response body.
+#' @returns A character vector decoded with the inferred encoding.
+#' @noRd
 encode_text <- function(txt) {
   tmpf <- tempfile(fileext = ".txt")
   writeLines(txt, tmpf)
@@ -102,6 +117,11 @@ encode_text <- function(txt) {
   readr::parse_character(txt, locale = readr::locale(encoding = enc))
 }
 
+#' Read the response content type
+#'
+#' @param x An [httr2::response] object.
+#' @returns The MIME type or `"<unknown>"` if unavailable.
+#' @noRd
 extract_content_type <- function(x) {
   mime <- httr2::resp_content_type(x)
   if (is.na(mime)) {

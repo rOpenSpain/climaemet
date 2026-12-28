@@ -91,6 +91,12 @@ aemet_forecast_beaches <- function(
   final_result
 }
 
+#' Retrieve and unpack the beach forecast for one beach
+#'
+#' @param x The beach identifier.
+#' @param verbose Whether to display request details.
+#' @returns A table of forecasts by date for the selected beach.
+#' @noRd
 aemet_forecast_beach_single <- function(x, verbose = FALSE) {
   if (is.numeric(x)) {
     x <- aemet_hlp_pad_integer(x, 7)

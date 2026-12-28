@@ -1,6 +1,6 @@
 # AEMET daily climatology endpoints.
 
-#' Daily and annual climatology values
+#' Daily climatology values for a date range
 #'
 #' Retrieves climatology values for one station or all available stations.
 #' [aemet_daily_period()] and [aemet_daily_period_all()] are shortcuts for
@@ -13,12 +13,11 @@
 #' For [aemet_daily_clim()], `start` and `end` must be `Date` objects or
 #' strings in `YYYY-MM-DD` format, such as `"2020-12-31"`, that can be coerced
 #' with [as.Date()]. For [aemet_daily_period()] and
-#' [aemet_daily_period_all()], they must be strings representing the years to
-#' extract, such as `"2018"` and `"2020"`.
+#' [aemet_daily_period_all()], supply numeric years such as `2018` and `2020`.
 #'
 #' @inheritParams aemet_last_obs
 #'
-#' @param start,end Character strings containing the start and end dates. See
+#' @param start,end The first and last dates or years to retrieve. See
 #'   **Details**.
 #'
 #' @inheritSection aemet_api_key API key
@@ -97,10 +96,7 @@ aemet_daily_clim <- function(
 
   db_cuts <- lapply(nr, function(x) {
     id <- station[x]
-    int <- switch(id,
-      "all" = "-14 days",
-      "-5 months"
-    )
+    int <- switch(id, "all" = "-14 days", "-5 months")
 
     seq_d <- unique(c(start_conv, seq(end_conv, start_conv, int), end_conv))
     seq_d <- sort(pmin(Sys.Date(), seq_d))

@@ -27,15 +27,14 @@ variables.}
 
 \item{col_pal}{A character string specifying an \code{\link[=hcl.pals]{hcl.pals()}} color palette.}
 
-\item{...}{Further arguments passed to \code{\link[ggplot2:theme]{ggplot2::theme()}}.}
+\item{...}{Additional arguments are ignored.}
 }
 \value{
 A \code{\link[ggplot2:ggplot]{ggplot}} object.
 }
 \description{
 Plots warming stripes with \CRANpkg{ggplot2}.
-These graphics represent temperature change at a location over at least 70
-years. Each stripe shows the annual average temperature at that station.
+Each stripe shows the mean temperature at the station for one year.
 }
 \note{
 Professor Ed Hawkins of the University of Reading developed the "warming
@@ -57,8 +56,7 @@ ggstripes(data, plot_title = "Zaragoza Airport", plot_type = "trend") +
 }
 }
 \seealso{
-\code{\link[ggplot2:theme]{ggplot2::theme()}} for additional
-arguments to \code{\link[=ggstripes]{ggstripes()}} and \link{climaemet_9434_temp}.
+\link{climaemet_9434_temp}.
 
 Warming stripes:
 \code{\link[=climatestripes_station]{climatestripes_station()}}

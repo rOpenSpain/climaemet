@@ -28,8 +28,8 @@ data(climaemet_9434_climatogram)
 }
 \seealso{
 \itemize{
-\item \code{\link[=climatogram_normal]{climatogram_normal()}} and \code{\link[=climatogram_period]{climatogram_period()}} retrieve climatology
-data.
+\item \code{\link[=climatogram_normal]{climatogram_normal()}} and \code{\link[=climatogram_period]{climatogram_period()}} plot
+climate diagrams.
 \item \code{\link[=ggclimat_walter_lieth]{ggclimat_walter_lieth()}} creates Walter-Lieth climate diagrams.
 }
 

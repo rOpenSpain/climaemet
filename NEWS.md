@@ -20,7 +20,7 @@
 - Updated code for deprecations in **ggplot2** \>= 3.5.0.
 - Messages, warnings and errors are now more informative thanks to **cli**.
 - Performance improvements: **climaemet** now uses `httr2::req_throttle()` to manage API calls. The rate is strictly limited by the **AEMET OpenData API** policy to no more than 40 connections per minute per API key.
-- The minimum **R** version is now \>= 4.1.0.
+- **climaemet** now requires **R** 4.1.0 or later.
 - Documentation and tests were updated.
 
 # climaemet 1.4.2
@@ -28,7 +28,7 @@
 - Functions were adapted to new **AEMET OpenData API** response codes (#74).
 - `aemet_munic` was updated with January 2025 data.
 - `ggwindrose()` now uses `ggplot2::coord_radial()` instead of `ggplot2::coord_polar()` and gains the `stack_reverse` argument to change the order of the stacks on each petal (see #72).
-- The minimum required **ggplot2** version is now \>= 3.5.0 because `ggwindrose()` now uses `ggplot2::coord_radial()`.
+- `ggwindrose()` now requires **ggplot2** 3.5.0 or later for `ggplot2::coord_radial()`.
 
 # climaemet 1.4.1
 
@@ -119,7 +119,7 @@
 
 - Code was optimized.
 - Dependencies were reviewed.
-- Palettes are now generated with `base::hcl.colors()` (base **R**).
+- Palettes are now generated with `grDevices::hcl.colors()` (base **R**).
 
 # climaemet 0.2.0
 

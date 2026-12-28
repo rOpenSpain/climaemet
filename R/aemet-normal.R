@@ -8,6 +8,8 @@
 #' @rdname aemet_normal
 #' @name aemet_normal_clim
 #' @inheritParams aemet_last_obs
+#' @param station A character vector of station identifiers. See
+#'   [aemet_stations()]. Use [aemet_normal_clim_all()] for all stations.
 #'
 #' @inheritSection aemet_api_key API key
 #'

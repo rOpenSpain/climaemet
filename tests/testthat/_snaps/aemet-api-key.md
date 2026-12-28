@@ -35,7 +35,7 @@
       aemet_api_key(list(a = 1))
     Condition
       Error in `aemet_api_key()`:
-      ! `apikey` must be a character string, not a list.
+      ! `apikey` must be a character vector, not a list.
 
 # aemet_show_api_key returns configured keys
 

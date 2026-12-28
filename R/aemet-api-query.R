@@ -5,16 +5,19 @@
 #' Retrieves data and metadata from AEMET and converts JSON responses to a
 #' [tibble][tibble::tbl_df] when possible.
 #'
-#' @param apidest A character string containing the destination URL. See
+#' @param apidest The endpoint path relative to the AEMET OpenData base URL,
+#'   starting with `/api/`. See
 #'   <https://opendata.aemet.es/dist/index.html>.
 #'
 #' @param verbose A logical value. If `TRUE`, displays information about the
 #'   exchange between the client and server.
 #'
 #' @returns
-#' A [tibble][tibble::tbl_df] when possible, otherwise a [raw][base::raw]
-#' vector or a [character][base::character] string as provided by
-#' [httr2::resp_body_raw()] or [httr2::resp_body_string()].
+#' A [tibble][tibble::tbl_df] when conversion succeeds. Otherwise, the result
+#' is a [raw][base::raw] vector or a [character][base::character] string.
+#' The result is `NULL` if the initial response lacks the requested link,
+#' the final response has no body or the API reports a failure that the
+#' package handles without raising an error.
 #'
 #' @source <https://opendata.aemet.es/dist/index.html>.
 #'
@@ -294,16 +297,15 @@ get_metadata_aemet <- function(apidest, verbose = FALSE) {
   str
 }
 
-#' Perform an initial API request
+#' Send a request to the AEMET OpenData API
 #'
-#' Handles a low-level request to the AEMET OpenData API.
-#'
-#' @inheritParams get_data_aemet apidest verbose
-#'
+#' @inheritParams get_data_aemet verbose
+#' @param apidest An endpoint path or a full URL when `data_call = TRUE`.
+#' @param data_call Whether to request data or metadata from the full URL
+#'   supplied by the initial response.
 #' @param apikey An AEMET OpenData API key.
-#' @returns A [response][httr2::response] on success or [NULL][base::NULL]
-#'   after a warning.
-#' Fatal HTTP responses produce an error from [httr2::resp_check_status()].
+#' @returns An [httr2::response] on success or `NULL` after reporting a failed
+#'   request. An HTTP 401 response triggers [`httr2::resp_check_status()`].
 #'
 #' @noRd
 aemet_api_call <- function(
@@ -414,7 +416,11 @@ aemet_api_call <- function(
   aemet_hlp_final_response(response, verbose)
 }
 
-# Cache API keys.
+#' Select the API key with the largest remaining quota
+#'
+#' @param path The session file name for key quotas.
+#' @returns A list with the selected key and all keys in quota order.
+#' @noRd
 cache_apikeys <- function(path = "dbapikey.rds") {
   dbapikey <- file.path(climaemet_tempdir(), path)
 
@@ -448,10 +454,23 @@ cache_apikeys <- function(path = "dbapikey.rds") {
   res
 }
 
+#' Read the session quota database
+#'
+#' @param path The session file name for key quotas.
+#' @returns A table of API keys and remaining request counts.
+#' @noRd
 get_db_apikeys <- function(path = "dbapikey.rds") {
   readRDS(file.path(climaemet_tempdir(), path))
 }
 
+#' Check the final API response after retries
+#'
+#' @param response An [httr2::response] object.
+#' @param verbose Whether to display request details.
+#' @param call The calling environment for error messages.
+#' @returns The response on success or `NULL` on a reported failure. An HTTP 401
+#'   error aborts the request.
+#' @noRd
 aemet_hlp_final_response <- function(
   response,
   verbose,

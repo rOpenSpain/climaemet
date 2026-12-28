@@ -124,22 +124,21 @@ library(climaemet)
 # Inspect a tibble.
 
 aemet_last_obs("9434")
-#> # A tibble: 13 × 25
+#> # A tibble: 12 × 25
 #>    idema   lon fint                 prec   alt  vmax    vv    dv   lat  dmax
 #>    <chr> <dbl> <dttm>              <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl>
-#>  1 9434  -1.00 2026-12-27 04:00:00     0   249  10.6   6.1   299  41.7   275
-#>  2 9434  -1.00 2026-12-27 05:00:00     0   249   8.4   2.1   327  41.7   300
-#>  3 9434  -1.00 2026-12-27 06:00:00     0   249   5.7   3.3   304  41.7   323
-#>  4 9434  -1.00 2026-12-27 07:00:00     0   249   5.4   2.6   325  41.7   278
-#>  5 9434  -1.00 2026-12-27 08:00:00     0   249   6.3   2.2   296  41.7   305
-#>  6 9434  -1.00 2026-12-27 09:00:00     0   249   6     3.2   288  41.7   293
-#>  7 9434  -1.00 2026-12-27 10:00:00     0   249  11.5   6.7   303  41.7   300
-#>  8 9434  -1.00 2026-12-27 11:00:00     0   249  13.3   9.7   300  41.7   308
-#>  9 9434  -1.00 2026-12-27 12:00:00     0   249  13.7   7.9   313  41.7   300
-#> 10 9434  -1.00 2026-12-27 13:00:00     0   249  17.1  10.9   301  41.7   300
-#> 11 9434  -1.00 2026-12-27 14:00:00     0   249  18.3  10.4   306  41.7   293
-#> 12 9434  -1.00 2026-12-27 15:00:00     0   249  15.8  10.6   318  41.7   320
-#> 13 9434  -1.00 2026-12-27 16:00:00     0   249  16.7  10.4   318  41.7   308
+#>  1 9434  -1.00 2026-12-27 22:00:00     0   249  16.1   8.2   301  41.7   310
+#>  2 9434  -1.00 2026-12-27 23:00:00     0   249  15.7  10.4   308  41.7   310
+#>  3 9434  -1.00 2026-12-28 00:00:00     0   249  14.5   8.1   304  41.7   305
+#>  4 9434  -1.00 2026-12-28 01:00:00     0   249  14.1   9.5   310  41.7   300
+#>  5 9434  -1.00 2026-12-28 02:00:00     0   249  14.5   8.1   303  41.7   305
+#>  6 9434  -1.00 2026-12-28 03:00:00     0   249  12.5   8.8   295  41.7   298
+#>  7 9434  -1.00 2026-12-28 04:00:00     0   249  11.9   6.3   294  41.7   300
+#>  8 9434  -1.00 2026-12-28 05:00:00     0   249  12.8   7.7   303  41.7   300
+#>  9 9434  -1.00 2026-12-28 06:00:00     0   249  12.8   8.8   300  41.7   280
+#> 10 9434  -1.00 2026-12-28 07:00:00     0   249  13     8.1   306  41.7   308
+#> 11 9434  -1.00 2026-12-28 08:00:00     0   249  12.1   7.5   309  41.7   298
+#> 12 9434  -1.00 2026-12-28 09:00:00     0   249  13.5   8.3   302  41.7   315
 #> # ℹ 15 more variables: ubi <chr>, pres <dbl>, hr <dbl>, stdvv <dbl>, ts <dbl>,
 #> #   pres_nmar <dbl>, tamin <dbl>, ta <dbl>, tamax <dbl>, tpr <dbl>,
 #> #   stddv <dbl>, inso <dbl>, tss5cm <dbl>, pacutp <dbl>, tss20cm <dbl>
@@ -228,7 +227,7 @@ ggclimat_walter_lieth(
 ```
 
 <img src="man/figures/README-climatogram-1.png" style="width:100.0%"
-data-fig-alt="Climate diagram for Zaragoza Airport at 249 meters elevation, using monthly averages for 1981-2010. Months run along the horizontal axis. the red line uses the left temperature axis in degrees Celsius and the blue line uses the right precipitation axis in millimeters. Red shading marks the dry summer period, when temperatures peak and rainfall is lowest. Annual mean temperature is 15.9 degrees Celsius and annual precipitation is 329 millimeters. "
+data-fig-alt="Climate diagram for Zaragoza Airport at 249 meters elevation, using monthly averages for 1981-2010. Months run along the horizontal axis. The red line uses the left temperature axis in degrees Celsius and the blue line uses the right precipitation axis in millimeters. Red shading marks the dry summer period, when temperatures peak and rainfall is lowest. Annual mean temperature is 15.9 degrees Celsius and annual precipitation is 329 millimeters. "
 alt="Walter-Lieth climate diagram for a weather station." />
 
 You can also create a wind rose from wind speed and direction data

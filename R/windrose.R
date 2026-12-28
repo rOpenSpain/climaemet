@@ -180,7 +180,7 @@ windrose_period <- function(
 #' Plots a wind rose showing wind speed and direction with \CRANpkg{ggplot2}.
 #'
 #' @param speed A numeric vector of wind speeds.
-#' @param direction A numeric vector of wind directions.
+#' @param direction Wind directions in degrees from 0 to 360 (numeric vector).
 #' @param facet A character or factor vector of facets used to plot wind roses.
 #' @param n_directions The number of direction bins (petals) to plot. Valid
 #'   values are `4`, `8` or `16`.
@@ -308,7 +308,8 @@ ggwindrose <- function(
     ))
   }
 
-  dir_labels <- switch(as.character(n_directions),
+  dir_labels <- switch(
+    as.character(n_directions),
     "4" = c("N", "E", "S", "W"),
     "8" = c("N", "NE", "E", "SE", "S", "SW", "W", "NW"),
     "16" = c(
@@ -433,6 +434,20 @@ ggwindrose <- function(
   windrose_plot
 }
 
+#' Validate wind rose options and align facet labels
+#'
+#' @param speed Wind speeds.
+#' @param facet Optional labels for groups of observations.
+#' @param n_directions Number of direction bins.
+#' @param n_speeds Number of speed bins.
+#' @param calm_wind Threshold for calm winds.
+#' @param legend_title Title for the color legend.
+#' @param col_pal Name of the color palette.
+#' @param speed_cuts Optional speed breakpoints.
+#' @param stack_reverse Whether to reverse the stacking order.
+#' @param call The calling environment for error messages.
+#' @returns The facet labels expanded to match the wind speeds or `NULL`.
+#' @noRd
 windrose_hlp_options <- function(
   speed,
   facet,

@@ -3,7 +3,9 @@
 #' Guess column formats
 #'
 #' @param tbl A [tibble][tibble::tbl_df].
-#' @param preserve A character vector of names to preserve.
+#' @param preserve Names of columns to leave unchanged.
+#' @param dec_mark The decimal separator.
+#' @param group_mark The thousands separator.
 #' @returns A [tibble][tibble::tbl_df].
 #' @noRd
 aemet_hlp_guess <- function(
@@ -32,7 +34,9 @@ aemet_hlp_guess <- function(
 #' @param tbl A [tibble][tibble::tbl_df].
 #' @param lat,lon Latitude and longitude column names.
 #' @param verbose A logical value. If `TRUE`, displays messages.
-#' @returns A [tibble][tibble::tbl_df] or an [`sf`][sf::st_sf] object.
+#' @returns An [`sf`][sf::st_sf] object with point geometries in EPSG:4326.
+#'   Returns the input if \CRANpkg{sf} is unavailable, either coordinate column
+#'   is absent or any coordinates are missing.
 #' @noRd
 aemet_hlp_sf <- function(tbl, lat, lon, verbose = FALSE) {
   # Check whether `sf` is installed.

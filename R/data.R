@@ -18,7 +18,7 @@
 #' @source AEMET.
 #'
 #' @seealso
-#' - [windrose_days()] and [windrose_period()] retrieve wind observations.
+#' - [windrose_days()] and [windrose_period()] plot wind roses.
 #' - [ggwindrose()] creates wind rose plots.
 #'
 #' @family datasets
@@ -48,7 +48,7 @@ NULL
 #' @inherit climaemet_9434_wind source
 #'
 #' @seealso
-#' - [climatestripes_station()] retrieves annual temperature data.
+#' - [climatestripes_station()] plots warming stripes.
 #' - [ggstripes()] creates warming stripe plots.
 #'
 #' @family datasets
@@ -80,8 +80,8 @@ NULL
 #' @inherit climaemet_9434_wind source
 #'
 #' @seealso
-#' - [climatogram_normal()] and [climatogram_period()] retrieve climatology
-#'   data.
+#' - [climatogram_normal()] and [climatogram_period()] plot
+#'   climate diagrams.
 #' - [ggclimat_walter_lieth()] creates Walter-Lieth climate diagrams.
 #'
 #' @family datasets

@@ -6,7 +6,7 @@
 \alias{aemet_daily}
 \alias{aemet_daily_period}
 \alias{aemet_daily_period_all}
-\title{Daily and annual climatology values}
+\title{Daily climatology values for a date range}
 \usage{
 aemet_daily_clim(
   station = "all",
@@ -41,22 +41,22 @@ aemet_daily_period_all(
 \item{station}{A character vector of station identifiers (see
 \code{\link[=aemet_stations]{aemet_stations()}}) or \code{"all"} for all stations.}
 
-\item{start, end}{Character strings containing the start and end dates. See
+\item{start, end}{The first and last dates or years to retrieve. See
 \strong{Details}.}
 
 \item{verbose}{A logical value. If \code{TRUE}, displays information about the
 exchange between the client and server.}
 
-\item{return_sf}{A logical value. If \code{TRUE}, the function returns an
-\code{\link[sf:st_sf]{sf}} spatial object. If \code{FALSE} (the default), it
-returns a \link[tibble:tbl_df]{tibble}. \CRANpkg{sf} must be installed.}
+\item{return_sf}{A logical value. If \code{TRUE}, attempts to convert the result
+to an \code{\link[sf:st_sf]{sf}} object. Returns a \link[tibble:tbl_df]{tibble} if
+\CRANpkg{sf} is unavailable or coordinates are missing.}
 
 \item{extract_metadata}{A logical value. If \code{TRUE}, returns a
 \link[tibble:tbl_df]{tibble} describing the response fields. See
 \code{\link[=get_metadata_aemet]{get_metadata_aemet()}}.}
 
-\item{progress}{A logical value. If \code{TRUE}, displays a
-\code{\link[cli:cli_progress_bar]{cli::cli_progress_bar()}} unless \code{verbose = TRUE}.}
+\item{progress}{A logical value. If \code{TRUE}, displays a progress bar in a
+dynamic terminal when \code{verbose = FALSE}.}
 }
 \value{
 A \link[tibble:tbl_df]{tibble} or an \code{\link[sf:st_sf]{sf}} object.
@@ -70,8 +70,7 @@ Retrieves climatology values for one station or all available stations.
 For \code{\link[=aemet_daily_clim]{aemet_daily_clim()}}, \code{start} and \code{end} must be \code{Date} objects or
 strings in \code{YYYY-MM-DD} format, such as \code{"2020-12-31"}, that can be coerced
 with \code{\link[=as.Date]{as.Date()}}. For \code{\link[=aemet_daily_period]{aemet_daily_period()}} and
-\code{\link[=aemet_daily_period_all]{aemet_daily_period_all()}}, they must be strings representing the years to
-extract, such as \code{"2018"} and \code{"2020"}.
+\code{\link[=aemet_daily_period_all]{aemet_daily_period_all()}}, supply numeric years such as \code{2018} and \code{2020}.
 }
 \section{API key}{
 Queries to the AEMET OpenData API require an API key. Use \code{\link[=aemet_api_key]{aemet_api_key()}}

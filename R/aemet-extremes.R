@@ -52,7 +52,7 @@ aemet_extremes_clim <- function(
 
   if (!is.character(parameter)) {
     cli::cli_abort(paste0(
-      "{.arg parameter} must be a character, ",
+      "{.arg parameter} must be a character string, ",
       "not {.obj_type_friendly {parameter}}."
     ))
   }

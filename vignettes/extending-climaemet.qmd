@@ -20,8 +20,9 @@ Please edit that file.
 endpoints](https://opendata.aemet.es/dist/index.html). However, the package does
 not cover every endpoint.
 
-`get_data_aemet()` provides access to any **AEMET OpenData API** endpoint. Users
-must parse endpoint-specific results themselves.
+Use `get_data_aemet()` for endpoints that return a data URL in `datos`.
+The function tries to convert JSON data to a tibble. The examples below show
+how to work with plain text and raw bytes.
 
 
 ``` r

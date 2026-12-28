@@ -1,12 +1,10 @@
-#' Install an AEMET OpenData API key
+#' Configure AEMET OpenData API keys
 #'
-#' Stores an AEMET OpenData API key on your local machine so it can be used
-#' without including it in your code.
+#' Sets one or more API keys for the current session. Set `install = TRUE` to
+#' save the keys in the package configuration directory for future sessions.
 #'
-#' Alternatively, set the key for the current session with
-#' `Sys.setenv(AEMET_API_KEY = "Your_Key")`, equivalent to `install = FALSE`.
-#' To store it permanently, add `AEMET_API_KEY = "Your_Key"` to `.Renviron`,
-#' equivalent to `install = TRUE`.
+#' You can also set `AEMET_API_KEY` with `Sys.setenv()` for the current session
+#' or add it to `.Renviron` for future sessions.
 #'
 #' @details
 #' You can pass multiple `apikey` values as a character vector, such as
@@ -27,8 +25,8 @@
 #'   multiple API keys at once. See **Details**.
 #' @param install A logical value. If `TRUE`, installs the key on your local
 #'   machine for use in future sessions. Defaults to `FALSE`.
-#' @param overwrite A logical value. If `TRUE`, overwrites an existing
-#'   `AEMET_API_KEY` environment variable.
+#' @param overwrite A logical value. If `TRUE` and `install = TRUE`, replaces
+#'   the file containing the saved API keys.
 #'
 #' @returns [NULL][base::NULL], invisibly.
 #'
@@ -62,7 +60,7 @@ aemet_api_key <- function(apikey, overwrite = FALSE, install = FALSE) {
   # Validate inputs.
   if (!is.character(apikey)) {
     cli::cli_abort(paste0(
-      "{.arg apikey} must be a character string, ",
+      "{.arg apikey} must be a character vector, ",
       "not {.obj_type_friendly {apikey}}."
     ))
   }
@@ -171,6 +169,11 @@ aemet_show_api_key <- function(...) {
   aemet_hlp_get_allkeys(...)
 }
 
+#' Collect API keys from the current environment
+#'
+#' @param ... Unused.
+#' @returns A character vector of nonempty values from AEMET_API variables.
+#' @noRd
 aemet_hlp_get_allkeys <- function(...) {
   allkeys <- Sys.getenv()[grepl("^AEMET_API", names(Sys.getenv()))]
   allkeys <- unname(as.character(allkeys))
@@ -183,6 +186,8 @@ aemet_hlp_get_allkeys <- function(...) {
 #'
 #' @param old A path to the old cache configuration directory.
 #' @param new A path to the new cache configuration directory.
+#' @param fname The name of the file containing the saved API keys.
+#' @returns `NULL` invisibly.
 #'
 #' @noRd
 migrate_cache <- function(
@@ -199,7 +204,7 @@ migrate_cache <- function(
     if (!file.exists(file.path(old, "README.md"))) {
       writeLines(
         c(
-          "# climaemet uses now `tools::R_user_dir('climaemet', 'config')`.",
+          "# climaemet now uses `tools::R_user_dir('climaemet', 'config')`.",
           "",
           "Cached keys are now stored in this folder:",
           new
@@ -226,7 +231,12 @@ migrate_cache <- function(
   invisible()
 }
 
-# Support safe mocking.
+#' Locate the key file and create its directory if needed
+#'
+#' @param cachedir The configuration directory.
+#' @param fname The key file name.
+#' @returns The path to the key file.
+#' @noRd
 get_path_apikey_db <- function(
   cachedir = climaemet_user_dir("climaemet", "config"),
   fname = "aemet_api_key"
@@ -240,10 +250,22 @@ get_path_apikey_db <- function(
   api_file
 }
 
+#' Locate the user directory for the package
+#'
+#' @param package The package name.
+#' @param which The directory type passed to `tools::R_user_dir()`.
+#' @returns The user directory path.
+#' @noRd
 climaemet_user_dir <- function(package = "climaemet", which = "config") {
   tools::R_user_dir(package = package, which = which)
 }
 
+#' Locate the legacy cache for key migration
+#'
+#' @param appname The application name.
+#' @param appauthor The application author.
+#' @returns The cache directory path used by rappdirs.
+#' @noRd
 climaemet_user_cache_dir <- function(appname = "climaemet", appauthor = "R") {
   rappdirs::user_cache_dir(appname = appname, appauthor = appauthor)
 }

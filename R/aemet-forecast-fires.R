@@ -1,7 +1,6 @@
 #' AEMET wildfire risk forecast
 #'
-#' Retrieves daily wildfire risk levels as either tabular data or a
-#' [`SpatRaster`][terra::rast()].
+#' Retrieves daily wildfire risk forecasts or their metadata.
 #'
 #' @details
 #' The `SpatRaster` provides six [factor()] levels: `"1"` for very low risk,
@@ -16,7 +15,9 @@
 #'
 #' @param area A character string specifying the forecast area: `"p"` for
 #'   mainland Spain and the Balearic Islands or `"c"` for the Canary Islands.
-#' @returns A [tibble][tibble::tbl_df] or a [`SpatRaster`][terra::rast()].
+#' @returns A [`SpatRaster`][terra::rast()] of daily wildfire risk levels.
+#'   With `extract_metadata = TRUE`, returns a [tibble][tibble::tbl_df]
+#'   describing the response fields.
 #'
 #' @inheritSection aemet_api_key API key
 #'
@@ -30,7 +31,7 @@
 #' @examplesIf aemet_detect_api_key()
 #' aemet_forecast_fires(extract_metadata = TRUE)
 #'
-#' # Extract alerts.
+#' # Download the wildfire risk forecast.
 #' alerts <- aemet_forecast_fires()
 #'
 #' alerts

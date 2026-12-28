@@ -82,6 +82,8 @@ Then add the following line:
 AEMET_API_KEY=YOUR_API_KEY
 ```
 
+Save the file and restart **R** to load the key.
+
 ## Data formats
 
 ### Tabular results

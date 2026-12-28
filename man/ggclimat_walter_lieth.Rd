@@ -45,7 +45,7 @@ such as \code{"en"} or \code{"es"}. See \code{\link[readr:locale]{readr::locale(
 \item{p3line}{Set to \code{TRUE} to draw a supplementary precipitation line
 relative to three times the temperature (as suggested by Bogdan Rosca).}
 
-\item{...}{Further graphic arguments.}
+\item{...}{Additional arguments are ignored.}
 }
 \value{
 A \code{\link[ggplot2:ggplot]{ggplot}} object.

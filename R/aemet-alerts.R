@@ -12,7 +12,8 @@
 #'
 #' @inheritSection aemet_api_key API key
 #'
-#' @inherit aemet_last_obs return
+#' @returns A [tibble][tibble::tbl_df] or an [`sf`][sf::st_sf] object.
+#'   Returns `NULL` if there are no current alerts for the requested area.
 #'
 #' @source
 #' <https://www.aemet.es/en/eltiempo/prediccion/avisos> and
@@ -190,7 +191,12 @@ aemet_alerts <- function(
   final_result
 }
 
-# Helpers for alerts.
+#' Match AEMET region codes to mapSpain identifiers
+#'
+#' @param ... Unused.
+#' @returns A [tibble][tibble::tbl_df] of autonomous community codes, names and
+#'   map identifiers.
+#' @noRd
 ccaa_to_aemet <- function(...) {
   df <- data.frame(
     codauto = c(
@@ -250,6 +256,12 @@ ccaa_to_aemet <- function(...) {
   dplyr::as_tibble(df)
 }
 
+#' Find current alert links in the national RSS feed
+#'
+#' @param verbose Whether to display request details.
+#' @returns A [tibble][tibble::tbl_df] of links by region or `NULL` if there are
+#'   no XML links.
+#' @noRd
 aemet_hlp_alerts_master <- function(verbose = FALSE) {
   # RSS URL for Spain.
 
@@ -309,6 +321,12 @@ aemet_hlp_alerts_master <- function(verbose = FALSE) {
   df_links
 }
 
+#' Parse one alert in the requested language
+#'
+#' @param this A row containing the alert link.
+#' @param lang The language code to select.
+#' @returns A table of alert fields and affected areas.
+#' @noRd
 aemet_hlp_single_alert <- function(this, lang) {
   link <- as.vector(this$link)
 

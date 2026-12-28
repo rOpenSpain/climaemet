@@ -20,7 +20,7 @@
       aemet_extremes_clim("NULL", parameter = TRUE)
     Condition
       Error in `aemet_extremes_clim()`:
-      ! `parameter` must be a character, not `TRUE`.
+      ! `parameter` must be a character string, not `TRUE`.
 
 ---
 

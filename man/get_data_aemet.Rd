@@ -14,16 +14,19 @@ get_data_aemet(apidest, verbose = FALSE)
 get_metadata_aemet(apidest, verbose = FALSE)
 }
 \arguments{
-\item{apidest}{A character string containing the destination URL. See
+\item{apidest}{The endpoint path relative to the AEMET OpenData base URL,
+starting with \verb{/api/}. See
 \url{https://opendata.aemet.es/dist/index.html}.}
 
 \item{verbose}{A logical value. If \code{TRUE}, displays information about the
 exchange between the client and server.}
 }
 \value{
-A \link[tibble:tbl_df]{tibble} when possible, otherwise a \link[base:raw]{raw}
-vector or a \link[base:character]{character} string as provided by
-\code{\link[httr2:resp_body_raw]{httr2::resp_body_raw()}} or \code{\link[httr2:resp_body_string]{httr2::resp_body_string()}}.
+A \link[tibble:tbl_df]{tibble} when conversion succeeds. Otherwise, the result
+is a \link[base:raw]{raw} vector or a \link[base:character]{character} string.
+The result is \code{NULL} if the initial response lacks the requested link,
+the final response has no body or the API reports a failure that the
+package handles without raising an error.
 }
 \description{
 Retrieves data and metadata from AEMET and converts JSON responses to a

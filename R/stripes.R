@@ -102,8 +102,7 @@ climatestripes_station <- function(
 #' Plot warming stripes
 #'
 #' Plots warming stripes with \CRANpkg{ggplot2}.
-#' These graphics represent temperature change at a location over at least 70
-#' years. Each stripe shows the annual average temperature at that station.
+#' Each stripe shows the mean temperature at the station for one year.
 #'
 #' @inheritParams ggwindrose
 #'
@@ -114,7 +113,7 @@ climatestripes_station <- function(
 #'
 #' @param n_temp The number of colors in the palette. Defaults to `11`.
 #'
-#' @param ... Further arguments passed to [ggplot2::theme()].
+#' @param ... Additional arguments are ignored.
 #'
 #' @inherit ggclimat_walter_lieth return
 #'
@@ -124,8 +123,7 @@ climatestripes_station <- function(
 #' For more details, see
 #' [ShowYourStripes](https://showyourstripes.info/).
 #'
-#' @seealso [ggplot2::theme()] for additional
-#'   arguments to [ggstripes()] and [climaemet_9434_temp].
+#' @seealso [climaemet_9434_temp].
 #'
 #' @family stripes
 #'

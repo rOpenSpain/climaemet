@@ -15,9 +15,9 @@ aemet_alert_zones(verbose = FALSE, return_sf = FALSE)
 \item{verbose}{A logical value. If \code{TRUE}, displays information about the
 exchange between the client and server.}
 
-\item{return_sf}{A logical value. If \code{TRUE}, the function returns an
-\code{\link[sf:st_sf]{sf}} spatial object. If \code{FALSE} (the default), it
-returns a \link[tibble:tbl_df]{tibble}. \CRANpkg{sf} must be installed.}
+\item{return_sf}{A logical value. If \code{TRUE}, attempts to convert the result
+to an \code{\link[sf:st_sf]{sf}} object. Returns a \link[tibble:tbl_df]{tibble} if
+\CRANpkg{sf} is unavailable or coordinates are missing.}
 }
 \value{
 A \link[tibble:tbl_df]{tibble} or an \code{\link[sf:st_sf]{sf}} object.

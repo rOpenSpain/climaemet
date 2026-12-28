@@ -3,7 +3,7 @@
 \encoding{UTF-8}
 \name{aemet_api_key}
 \alias{aemet_api_key}
-\title{Install an AEMET OpenData API key}
+\title{Configure AEMET OpenData API keys}
 \usage{
 aemet_api_key(apikey, overwrite = FALSE, install = FALSE)
 }
@@ -12,8 +12,8 @@ aemet_api_key(apikey, overwrite = FALSE, install = FALSE)
 \url{https://opendata.aemet.es/centrodedescargas/inicio}. You can install
 multiple API keys at once. See \strong{Details}.}
 
-\item{overwrite}{A logical value. If \code{TRUE}, overwrites an existing
-\code{AEMET_API_KEY} environment variable.}
+\item{overwrite}{A logical value. If \code{TRUE} and \code{install = TRUE}, replaces
+the file containing the saved API keys.}
 
 \item{install}{A logical value. If \code{TRUE}, installs the key on your local
 machine for use in future sessions. Defaults to \code{FALSE}.}
@@ -22,14 +22,12 @@ machine for use in future sessions. Defaults to \code{FALSE}.}
 \link[base:NULL]{NULL}, invisibly.
 }
 \description{
-Stores an AEMET OpenData API key on your local machine so it can be used
-without including it in your code.
+Sets one or more API keys for the current session. Set \code{install = TRUE} to
+save the keys in the package configuration directory for future sessions.
 }
 \details{
-Alternatively, set the key for the current session with
-\code{Sys.setenv(AEMET_API_KEY = "Your_Key")}, equivalent to \code{install = FALSE}.
-To store it permanently, add \code{AEMET_API_KEY = "Your_Key"} to \code{.Renviron},
-equivalent to \code{install = TRUE}.
+You can also set \code{AEMET_API_KEY} with \code{Sys.setenv()} for the current session
+or add it to \code{.Renviron} for future sessions.
 
 You can pass multiple \code{apikey} values as a character vector, such as
 \code{c(api1, api2)}. In this case, multiple \code{AEMET_API_KEY} values are stored.

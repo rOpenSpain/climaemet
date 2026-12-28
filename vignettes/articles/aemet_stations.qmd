@@ -70,7 +70,7 @@ map <- leaflet(
   setView(-3.6810800, 40.3070700, zoom = 5) |>
   addMarkers(popup = labels, lat = df$latitud, lng = df$longitud) |>
   addEasyButton(easyButton(
-    icon = "fa-crosshairs", title = "Zoom to Level 1",
+    icon = "fa-crosshairs", title = "Reset map view",
     onClick = JS(
       "function(btn, map){ map.setView([40.3070700, -3.6810800], 5); }"
     )

@@ -229,7 +229,7 @@ specified period:
 #| label: climatogram
 #| fig-alt: >
 #|   Climate diagram for Zaragoza Airport at 249 meters elevation, using monthly
-#|   averages for 1981-2010. Months run along the horizontal axis. the red line
+#|   averages for 1981-2010. Months run along the horizontal axis. The red line
 #|   uses the left temperature axis in degrees Celsius and the blue line uses
 #|   the right precipitation axis in millimeters. Red shading marks the dry
 #|   summer period, when temperatures peak and rainfall is lowest. Annual mean

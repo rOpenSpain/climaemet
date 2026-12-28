@@ -162,6 +162,12 @@ aemet_forecast_hourly <- function(
   final_result
 }
 
+#' Retrieve and unpack the hourly forecast for one municipality
+#'
+#' @param x The municipality identifier.
+#' @param verbose Whether to display request details.
+#' @returns A table of forecasts by date for the selected municipality.
+#' @noRd
 aemet_forecast_hourly_single <- function(x, verbose = FALSE) {
   if (is.numeric(x)) {
     x <- aemet_hlp_pad_integer(x, 5)

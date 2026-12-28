@@ -152,8 +152,12 @@ aemet_forecast_vars_available <- function(x) {
   var_cols
 }
 
-# Parse forecast periods.
-
+#' Normalize hourly forecast times and values
+#'
+#' @param x Hourly forecast records for one variable.
+#' @param var The forecast variable name.
+#' @returns A table with standardized hours and a named value column.
+#' @noRd
 aemet_hlp_tidy_forc_hourly <- function(x, var) {
   # Identify period and value columns.
 
@@ -201,8 +205,7 @@ aemet_hlp_tidy_forc_hourly <- function(x, var) {
 
     # Build the master data frame.
 
-    master <- end_p[
-      ,
+    master <- end_p[,
       !names(end_p) %in%
         c("vientoAndRachaMax_direccion", "vientoAndRachaMax_velocidad")
     ]
@@ -217,6 +220,12 @@ aemet_hlp_tidy_forc_hourly <- function(x, var) {
   end_p
 }
 
+#' Spread daily forecast periods across columns
+#'
+#' @param x Daily forecast records for one variable.
+#' @param var The forecast variable name.
+#' @returns A wide table with columns named by variable and forecast period.
+#' @noRd
 aemet_hlp_tidy_forc_daily <- function(x, var) {
   period_hora <- names(x)[grepl("periodo|hora", names(x))]
   period_value <- names(x)[grepl("value", names(x), fixed = TRUE)]
@@ -320,7 +329,11 @@ aemet_hlp_tidy_forc_daily <- function(x, var) {
   end_w
 }
 
-# Extract forecast metadata.
+#' Flatten nested forecast field descriptions
+#'
+#' @param meta Forecast metadata returned by AEMET.
+#' @returns A table combining general fields and forecast field descriptions.
+#' @noRd
 aemet_hlp_meta_forecast <- function(meta) {
   keepcols <- get_col_first_class(meta)
 

@@ -250,7 +250,7 @@ climatogram_period <- function(
 #' @param shem A logical value. If `TRUE`, plots a Southern Hemisphere station.
 #' @param p3line Set to `TRUE` to draw a supplementary precipitation line
 #'   relative to three times the temperature (as suggested by Bogdan Rosca).
-#' @param ... Further graphic arguments.
+#' @param ... Additional arguments are ignored.
 #'
 #' @returns A [`ggplot`][ggplot2::ggplot] object.
 #'
@@ -623,6 +623,14 @@ ggclimat_walter_lieth <- function(
   wandlplot
 }
 
+#' Prepare monthly values and interpolate climate diagram curves
+#'
+#' @param dat Monthly climate data.
+#' @param mlab The locale for month labels.
+#' @param shem Whether to start the year in July.
+#' @returns A [tibble][tibble::tbl_df] of monthly and interpolated plotting
+#'   coordinates.
+#' @noRd
 climat_hlp_plot_data <- function(dat, mlab, shem) {
   ## Transform data ----
   # Create month labels.
@@ -705,6 +713,13 @@ climat_hlp_plot_data <- function(dat, mlab, shem) {
   dat_long_end
 }
 
+#' Build frost markers for months below freezing
+#'
+#' @param dat_long_end Plot data including interpolated rows.
+#' @param field The temperature column to check.
+#' @returns A [tibble][tibble::tbl_df] of x and y coordinates for the frost
+#'   markers.
+#' @noRd
 climat_hlp_frost <- function(dat_long_end, field) {
   dat_real <- dat_long_end[!dat_long_end$interpolate, c("indrow", field)]
   x <- NULL

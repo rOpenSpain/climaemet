@@ -44,16 +44,16 @@ aemet_monthly_period_all(
 \item{verbose}{A logical value. If \code{TRUE}, displays information about the
 exchange between the client and server.}
 
-\item{return_sf}{A logical value. If \code{TRUE}, the function returns an
-\code{\link[sf:st_sf]{sf}} spatial object. If \code{FALSE} (the default), it
-returns a \link[tibble:tbl_df]{tibble}. \CRANpkg{sf} must be installed.}
+\item{return_sf}{A logical value. If \code{TRUE}, attempts to convert the result
+to an \code{\link[sf:st_sf]{sf}} object. Returns a \link[tibble:tbl_df]{tibble} if
+\CRANpkg{sf} is unavailable or coordinates are missing.}
 
 \item{extract_metadata}{A logical value. If \code{TRUE}, returns a
 \link[tibble:tbl_df]{tibble} describing the response fields. See
 \code{\link[=get_metadata_aemet]{get_metadata_aemet()}}.}
 
-\item{progress}{A logical value. If \code{TRUE}, displays a
-\code{\link[cli:cli_progress_bar]{cli::cli_progress_bar()}} unless \code{verbose = TRUE}.}
+\item{progress}{A logical value. If \code{TRUE}, displays a progress bar in a
+dynamic terminal when \code{verbose = FALSE}.}
 
 \item{start}{A numeric value specifying the start year in \code{YYYY} format.}
 

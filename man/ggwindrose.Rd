@@ -24,7 +24,7 @@ ggwindrose(
 \arguments{
 \item{speed}{A numeric vector of wind speeds.}
 
-\item{direction}{A numeric vector of wind directions.}
+\item{direction}{Wind directions in degrees from 0 to 360 (numeric vector).}
 
 \item{n_directions}{The number of direction bins (petals) to plot. Valid
 values are \code{4}, \code{8} or \code{16}.}

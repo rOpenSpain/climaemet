@@ -44,6 +44,12 @@ aemet_forecast_daily <- function(
   final_result
 }
 
+#' Retrieve and unpack the daily forecast for one municipality
+#'
+#' @param x The municipality identifier.
+#' @param verbose Whether to display request details.
+#' @returns A table of forecasts by date for the selected municipality.
+#' @noRd
 aemet_forecast_daily_single <- function(x, verbose = FALSE) {
   if (is.numeric(x)) {
     x <- aemet_hlp_pad_integer(x, 5)
@@ -91,8 +97,11 @@ aemet_forecast_daily_single <- function(x, verbose = FALSE) {
   master_end
 }
 
-# Return the first class of each column.
-
+#' Identify the first class of each column
+#'
+#' @param df A data frame.
+#' @returns A character vector of class names in column order.
+#' @noRd
 get_col_first_class <- function(df) {
   res <- vapply(
     df,

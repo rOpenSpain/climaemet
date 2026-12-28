@@ -26,7 +26,7 @@ data(climaemet_9434_wind)
 }
 \seealso{
 \itemize{
-\item \code{\link[=windrose_days]{windrose_days()}} and \code{\link[=windrose_period]{windrose_period()}} retrieve wind observations.
+\item \code{\link[=windrose_days]{windrose_days()}} and \code{\link[=windrose_period]{windrose_period()}} plot wind roses.
 \item \code{\link[=ggwindrose]{ggwindrose()}} creates wind rose plots.
 }
 

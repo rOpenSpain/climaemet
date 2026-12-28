@@ -33,8 +33,8 @@ exchange between the client and server.}
 \link[tibble:tbl_df]{tibble} describing the response fields. See
 \code{\link[=get_metadata_aemet]{get_metadata_aemet()}}.}
 
-\item{progress}{A logical value. If \code{TRUE}, displays a
-\code{\link[cli:cli_progress_bar]{cli::cli_progress_bar()}} unless \code{verbose = TRUE}.}
+\item{progress}{A logical value. If \code{TRUE}, displays a progress bar in a
+dynamic terminal when \code{verbose = FALSE}.}
 }
 \value{
 A nested \link[tibble:tbl_df]{tibble}. Forecast values can be

@@ -26,11 +26,12 @@ exchange between the client and server.}
 \code{\link[=get_metadata_aemet]{get_metadata_aemet()}}.}
 }
 \value{
-A \link[tibble:tbl_df]{tibble} or a \code{\link[terra:rast]{SpatRaster}}.
+A \code{\link[terra:rast]{SpatRaster}} of daily wildfire risk levels.
+With \code{extract_metadata = TRUE}, returns a \link[tibble:tbl_df]{tibble}
+describing the response fields.
 }
 \description{
-Retrieves daily wildfire risk levels as either tabular data or a
-\code{\link[terra:rast]{SpatRaster}}.
+Retrieves daily wildfire risk forecasts or their metadata.
 }
 \details{
 The \code{SpatRaster} provides six \code{\link[=factor]{factor()}} levels: \code{"1"} for very low risk,
@@ -52,7 +53,7 @@ to set it globally. Query timeout can be controlled with
 \dontshow{if (aemet_detect_api_key()) withAutoprint(\{ # examplesIf}
 aemet_forecast_fires(extract_metadata = TRUE)
 
-# Extract alerts.
+# Download the wildfire risk forecast.
 alerts <- aemet_forecast_fires()
 
 alerts

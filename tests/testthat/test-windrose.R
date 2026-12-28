@@ -83,6 +83,16 @@ test_that("ggwindrose validates inputs and returns wind rose plots", {
   expect_s3_class(s, "ggplot")
 })
 
+test_that("ggwindrose labels the four cardinal directions clockwise", {
+  rose <- ggwindrose(
+    speed = 1:4,
+    direction = c(0, 90, 180, 270),
+    n_directions = 4
+  )
+
+  expect_equal(rose$scales$get_scales("x")$labels, c("N", "E", "S", "W"))
+})
+
 test_that("windrose helpers return plots from climate data", {
   local_mocked_bindings(
     aemet_daily_clim = function(station, ...) {

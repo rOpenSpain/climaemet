@@ -8,11 +8,11 @@
 #'
 #' @param station A character vector of station identifiers (see
 #'   [aemet_stations()]) or `"all"` for all stations.
-#' @param return_sf A logical value. If `TRUE`, the function returns an
-#'   [`sf`][sf::st_sf] spatial object. If `FALSE` (the default), it
-#'   returns a [tibble][tibble::tbl_df]. \CRANpkg{sf} must be installed.
-#' @param progress A logical value. If `TRUE`, displays a
-#'   [cli::cli_progress_bar()] unless `verbose = TRUE`.
+#' @param return_sf A logical value. If `TRUE`, attempts to convert the result
+#'   to an [`sf`][sf::st_sf] object. Returns a [tibble][tibble::tbl_df] if
+#'   \CRANpkg{sf} is unavailable or coordinates are missing.
+#' @param progress A logical value. If `TRUE`, displays a progress bar in a
+#'   dynamic terminal when `verbose = FALSE`.
 #' @param extract_metadata A logical value. If `TRUE`, returns a
 #'   [tibble][tibble::tbl_df] describing the response fields. See
 #'   [get_metadata_aemet()].
