@@ -1,14 +1,9 @@
 local_fake_api_key <- function(apikey = "TEST_API_KEY_1234567890") {
   env <- parent.frame()
-  key_names <- vapply(
-    seq_along(apikey),
-    aemet_hlp_api_key_name,
-    FUN.VALUE = character(1)
-  )
-  withr::local_envvar(stats::setNames(apikey, key_names), .local_envir = env)
+  local_aemet_api_key_env(apikey, env = env)
 
-  db_file <- file.path(climaemet_tempdir(), "dbapikey.rds")
-  saveRDS(dplyr::tibble(apikey = apikey, remain = 150), db_file)
+  db_file <- get_path_quota_db()
+  unlink(db_file)
   withr::defer(unlink(db_file), envir = env)
 
   invisible(apikey)

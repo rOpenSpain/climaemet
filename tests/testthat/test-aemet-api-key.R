@@ -62,6 +62,15 @@ test_that("aemet_api_key loads and installs keys", {
   expect_true(aemet_detect_api_key())
 })
 
+test_that("aemet_api_key replaces the keys of the session", {
+  local_fake_api_key(c("TEST_API_KEY_FIRST", "TEST_API_KEY_SECOND"))
+  reject_apikey("TEST_API_KEY_THIRD")
+
+  suppressMessages(aemet_api_key("TEST_API_KEY_THIRD"))
+  expect_identical(aemet_show_api_key(), "TEST_API_KEY_THIRD")
+  expect_identical(get_db_apikeys()$rejected, character(0))
+})
+
 test_that("aemet_api_key rejects non-character keys", {
   skip_on_cran()
   expect_snapshot(error = TRUE, aemet_api_key(list(a = 1)))

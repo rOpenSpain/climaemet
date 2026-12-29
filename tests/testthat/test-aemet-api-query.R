@@ -4,7 +4,7 @@ test_that("cache_apikeys rejects missing configured keys", {
   })
 
   expect_null(aemet_hlp_get_allkeys())
-  expect_snapshot(error = TRUE, cache_apikeys("noexist.rds"))
+  expect_snapshot(error = TRUE, cache_apikeys("endpoint"))
 })
 
 test_that("get_data_aemet rejects requests without an API key", {
@@ -238,26 +238,117 @@ test_that("aemet_api_call rejects missing keys and stores remaining quota", {
     response <- aemet_api_call("endpoint", verbose = TRUE, apikey = apikey)
   )
   expect_s3_class(response, "httr2_response")
-  expect_identical(get_db_apikeys()$remain, 123)
+  expect_identical(get_db_apikeys()$quota$remain, 123)
 })
 
-test_that("cache_apikeys selects the key with the highest quota", {
-  db_file <- withr::local_tempfile(fileext = ".rds")
-  db_name <- basename(db_file)
-  unlink(db_file)
+test_that("aemet_hlp_remaining prefers the current header", {
+  old <- list("Remaining-request-count" = "123")
+  new <- list("remaining-request-endpoint" = "98")
 
-  local_mocked_bindings(aemet_hlp_get_allkeys = function(...) {
-    c("LOWER_QUOTA_KEY_12345", "HIGHER_QUOTA_KEY_1234")
-  })
+  expect_null(aemet_hlp_remaining(mock_aemet_response()))
+  expect_identical(
+    aemet_hlp_remaining(mock_aemet_response(headers = old)),
+    "123"
+  )
+  expect_identical(
+    aemet_hlp_remaining(mock_aemet_response(headers = c(old, new))),
+    "98"
+  )
+})
 
-  ps <- cache_apikeys(db_name)
-  expect_true(file.exists(db_file))
-  expect_identical(ps$apikey, "LOWER_QUOTA_KEY_12345")
+test_that("cache_apikeys sorts keys by the quota of each endpoint", {
+  keys <- c("TEST_API_KEY_FIRST", "TEST_API_KEY_SECOND")
+  local_fake_api_key(keys)
+  daily <- "/api/prediccion/especifica/municipio/diaria/"
+  hourly <- "/api/prediccion/especifica/municipio/horaria/"
 
-  db <- get_db_apikeys(db_name)
-  expect_identical(db$remain, rep_len(150, nrow(db)))
+  expect_identical(cache_apikeys(paste0(daily, "28079")), keys)
 
-  db$remain <- c(10, 140)
-  saveRDS(db, db_file)
-  expect_identical(cache_apikeys(db_name)$apikey, "HIGHER_QUOTA_KEY_1234")
+  store_quota(keys[1], paste0(daily, "28079"), 97)
+  expect_identical(cache_apikeys(paste0(daily, "08019")), rev(keys))
+  expect_identical(cache_apikeys(paste0(hourly, "28079")), keys)
+
+  store_quota(keys[2], paste0(daily, "08019"), 96)
+  expect_identical(cache_apikeys(paste0(daily, "28079")), keys)
+
+  store_quota(keys[1], paste0(daily, "28079"), 95)
+  expect_identical(cache_apikeys(paste0(daily, "28079")), rev(keys))
+  expect_identical(nrow(get_db_apikeys()$quota), 2L)
+})
+
+test_that("get_data_aemet rotates keys with the current quota header", {
+  keys <- c("TEST_API_KEY_FIRST", "TEST_API_KEY_SECOND")
+  local_fake_api_key(keys)
+
+  used <- vapply(
+    98:95,
+    function(remain) {
+      first <- cache_apikeys("endpoint")[1]
+      httr2::local_mocked_responses(list(
+        mock_aemet_response(
+          '{"estado":200,"datos":"data-url"}',
+          headers = list("remaining-request-endpoint" = as.character(remain))
+        ),
+        mock_aemet_response('[{"id":"a","value":1}]')
+      ))
+      get_data_aemet("endpoint")
+      first
+    },
+    FUN.VALUE = character(1)
+  )
+
+  expect_identical(used, rep(keys, 2))
+})
+
+test_that("get_data_aemet skips rejected keys", {
+  keys <- c("TEST_API_KEY_FIRST", "TEST_API_KEY_SECOND")
+  local_fake_api_key(keys)
+  rejected <- mock_aemet_response('{"estado":401}', status = 401)
+
+  httr2::local_mocked_responses(list(
+    rejected,
+    mock_aemet_response('{"estado":200,"datos":"data-url"}'),
+    mock_aemet_response('[{"id":"a","value":1}]')
+  ))
+  expect_snapshot(out <- get_data_aemet("endpoint"))
+  expect_s3_class(out, "tbl_df")
+  expect_identical(cache_apikeys("other"), keys[2])
+
+  # Every key is tried again when all were rejected.
+  httr2::local_mocked_responses(list(rejected))
+  expect_snapshot(error = TRUE, get_data_aemet("endpoint"))
+  expect_identical(cache_apikeys("endpoint"), keys)
+})
+
+test_that("get_data_aemet tries other keys before waiting for the quota", {
+  keys <- c("TEST_API_KEY_FIRST", "TEST_API_KEY_SECOND")
+  local_fake_api_key(keys)
+  limited <- mock_aemet_response('{"estado":429}', status = 429)
+  first <- mock_aemet_response('{"estado":200,"datos":"data-url"}')
+  data <- mock_aemet_response('[{"id":"a","value":1}]')
+
+  httr2::local_mocked_responses(list(limited, first, data))
+  expect_snapshot(out <- get_data_aemet("endpoint"))
+  expect_s3_class(out, "tbl_df")
+
+  # The key is not rejected, only moved to the end.
+  expect_identical(get_db_apikeys()$rejected, character(0))
+  expect_identical(cache_apikeys("endpoint"), rev(keys))
+  expect_identical(cache_apikeys("other"), keys)
+
+  # Wait when every key reached its limit.
+  httr2::local_mocked_responses(list(limited, limited, limited, first, data))
+  expect_snapshot(out <- get_data_aemet("endpoint"))
+  expect_s3_class(out, "tbl_df")
+})
+
+test_that("cache_apikeys ignores outdated quotas", {
+  keys <- c("TEST_API_KEY_FIRST", "TEST_API_KEY_SECOND")
+  local_fake_api_key(keys)
+
+  store_quota(keys[1], "endpoint", 0)
+  expect_identical(cache_apikeys("endpoint"), rev(keys))
+
+  store_quota(keys[1], "endpoint", 0, time = Sys.time() - 61)
+  expect_identical(cache_apikeys("endpoint"), keys)
 })

@@ -1,7 +1,7 @@
 # cache_apikeys rejects missing configured keys
 
     Code
-      cache_apikeys("noexist.rds")
+      cache_apikeys("endpoint")
     Condition
       Error in `cache_apikeys()`:
       ! Configure a valid API key with `climaemet::aemet_api_key()`.
@@ -157,5 +157,41 @@
       i Requesting <https://opendata.aemet.es/opendata/endpoint>.
       v HTTP status 200: OK
       i Remaining request count: "123".
+      
+
+# get_data_aemet skips rejected keys
+
+    Code
+      out <- get_data_aemet("endpoint")
+    Message
+      x The API key is not valid. Try a new one.
+      ! API key "XXXX...IRST" was rejected. Trying the next one.
+
+---
+
+    Code
+      get_data_aemet("endpoint")
+    Message
+      x The API key is not valid. Try a new one.
+    Condition
+      Error in `aemet_api_call()`:
+      ! HTTP 401 Unauthorized.
+
+# get_data_aemet tries other keys before waiting for the quota
+
+    Code
+      out <- get_data_aemet("endpoint")
+    Message
+      ! API key "XXXX...IRST" reached its request limit. Trying the next one.
+
+---
+
+    Code
+      out <- get_data_aemet("endpoint")
+    Message
+      ! API key "XXXX...COND" reached its request limit. Trying the next one.
+      ! HTTP status 429:
+        API rate limit reached.
+      i Retrying.
       
 

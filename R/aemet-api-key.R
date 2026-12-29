@@ -10,7 +10,11 @@
 #' You can pass multiple `apikey` values as a character vector, such as
 #' `c(api1, api2)`. In this case, multiple `AEMET_API_KEY` values are stored.
 #' In each subsequent API call, \CRANpkg{climaemet} chooses the API key with
-#' the highest remaining quota.
+#' the highest remaining quota for the requested endpoint. If AEMET rejects a
+#' key, for example because it has expired, or the key reaches its request
+#' limit, the next one is used.
+#'
+#' The keys supplied replace any others set in the current session.
 #'
 #' This is useful when performing batch queries to avoid API throttling.
 #'
@@ -94,6 +98,10 @@ aemet_api_key <- function(apikey, overwrite = FALSE, install = FALSE) {
   nms2 <- vapply(nms, aemet_hlp_api_key_name, FUN.VALUE = character(1))
   names(apikey) <- nms2
 
+  # Replace the keys and quotas of the current session.
+  current <- names(Sys.getenv())
+  Sys.unsetenv(current[grepl("^AEMET_API", current)])
+  unlink(get_path_quota_db())
   do.call(Sys.setenv, as.list(apikey))
 
   invisible()

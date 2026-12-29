@@ -32,7 +32,11 @@ or add it to \code{.Renviron} for future sessions.
 You can pass multiple \code{apikey} values as a character vector, such as
 \code{c(api1, api2)}. In this case, multiple \code{AEMET_API_KEY} values are stored.
 In each subsequent API call, \CRANpkg{climaemet} chooses the API key with
-the highest remaining quota.
+the highest remaining quota for the requested endpoint. If AEMET rejects a
+key, for example because it has expired, or the key reaches its request
+limit, the next one is used.
+
+The keys supplied replace any others set in the current session.
 
 This is useful when performing batch queries to avoid API throttling.
 }

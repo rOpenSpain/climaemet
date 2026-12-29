@@ -119,13 +119,49 @@ encode_text <- function(txt) {
 
 #' Read the response content type
 #'
+#' AEMET labels some images as JSON, so the first bytes of the body take
+#' precedence over the header.
+#'
 #' @param x An [httr2::response] object.
 #' @returns The MIME type or `"<unknown>"` if unavailable.
 #' @noRd
 extract_content_type <- function(x) {
+  image <- detect_image_type(x)
+  if (!is.null(image)) {
+    return(image)
+  }
+
   mime <- httr2::resp_content_type(x)
   if (is.na(mime)) {
     mime <- "<unknown>"
   }
   mime
+}
+
+#' Detect images from the first bytes of a response
+#'
+#' @param x An [httr2::response] object.
+#' @returns The MIME type of a GIF, JPEG or PNG image, or `NULL` for any other
+#'   content.
+#' @noRd
+detect_image_type <- function(x) {
+  if (!httr2::resp_has_body(x)) {
+    return(NULL)
+  }
+
+  body <- httr2::resp_body_raw(x)
+  signatures <- list(
+    "image/gif" = as.raw(c(0x47, 0x49, 0x46, 0x38)),
+    "image/jpeg" = as.raw(c(0xff, 0xd8, 0xff)),
+    "image/png" = as.raw(c(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a))
+  )
+
+  for (type in names(signatures)) {
+    signature <- signatures[[type]]
+    if (identical(body[seq_along(signature)], signature)) {
+      return(type)
+    }
+  }
+
+  NULL
 }
