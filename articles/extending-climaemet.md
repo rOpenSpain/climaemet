@@ -124,8 +124,8 @@ knitr::kable(get_metadata_aemet(a_map))
 ``` r
 
 the_map <- get_data_aemet(a_map)
-#> ℹ Response MIME type: "application/json".
-#> → Returning a UTF-8 `character` string.
+#> ℹ Response MIME type: "image/gif".
+#> → Returning `raw` bytes. See also `base::writeBin()`.
 
 # Write as GIF and include it.
 giffile <- "example-gif.gif"

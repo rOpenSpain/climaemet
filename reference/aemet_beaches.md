@@ -68,7 +68,7 @@ beaches
 
 # Cached during this R session.
 beaches2 <- aemet_beaches(verbose = TRUE)
-#> ℹ Loading "beaches" from temporary cache file /tmp/RtmpMgMp8G/aemet_beaches.rds, saved at 2026-12-28 21:03:04 UTC.
+#> ℹ Loading "beaches" from temporary cache file /tmp/RtmpdJD63m/aemet_beaches.rds, saved at 2026-12-29 10:10:21 UTC.
 
 identical(beaches, beaches2)
 #> [1] FALSE

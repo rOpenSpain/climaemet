@@ -4,10 +4,22 @@
 
 - The minimum required **R** version is now 4.2.0 to support current
   **ggplot2** dependencies.
+- API key rotation works again after a change in the **AEMET OpenData
+  API** response headers. The key with the highest remaining quota is
+  now selected for each endpoint, and a key rejected by the API, for
+  example because it has expired, is skipped in favor of the next one.
+  If a key reaches its request limit, the other keys are tried before
+  waiting.
+- [`aemet_api_key()`](https://ropenspain.github.io/climaemet/reference/aemet_api_key.md)
+  now replaces all the API keys of the current session, so new keys take
+  effect without restarting **R**.
 - [`aemet_forecast_daily()`](https://ropenspain.github.io/climaemet/reference/aemet_forecast.md)
   and
   [`aemet_forecast_hourly()`](https://ropenspain.github.io/climaemet/reference/aemet_forecast.md)
   now read forecast metadata returned as a JSON array.
+- [`get_data_aemet()`](https://ropenspain.github.io/climaemet/reference/get_data_aemet.md)
+  now returns raw bytes for images that the API labels as JSON, such as
+  the maps from `/api/mapasygraficos/analisis`.
 
 ## climaemet 1.6.0
 

@@ -263,8 +263,8 @@ cat(plain)
 # An image.
 
 image <- get_data_aemet("/api/mapasygraficos/analisis")
-#> ℹ Response MIME type: "application/json".
-#> → Returning a UTF-8 `character` string.
+#> ℹ Response MIME type: "image/gif".
+#> → Returning `raw` bytes. See also `base::writeBin()`.
 
 # Write and read.
 tmp <- tempfile(fileext = ".gif")
