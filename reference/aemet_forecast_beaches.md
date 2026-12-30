@@ -116,13 +116,13 @@ glimpse(forecast_b)
 #> $ tAgua_valor1             <int> 17, 16, 16, 18, 16, 16
 #> $ uvMax_value              <lgl> NA, NA, NA, NA, NA, NA
 #> $ uvMax_valor1             <int> 1, 1, 1, 1, 1, 1
+#> $ tagua_value              <lgl> NA, NA, NA, NA, NA, NA
+#> $ tagua_valor1             <int> 17, 16, 16, 18, 16, 16
 #> $ tmaxima_value            <lgl> NA, NA, NA, NA, NA, NA
 #> $ tmaxima_valor1           <int> 18, 17, 16, 18, 17, 17
 #> $ stermica_value           <lgl> NA, NA, NA, NA, NA, NA
 #> $ stermica_valor1          <int> 440, 440, 430, 440, 440, 440
 #> $ stermica_descripcion1    <chr> "fresco", "fresco", "muy fresco", "fresco", "…
-#> $ tagua_value              <lgl> NA, NA, NA, NA, NA, NA
-#> $ tagua_valor1             <int> 17, 16, 16, 18, 16, 16
 
 ggplot(forecast_b) +
   geom_line(aes(fecha, tagua_valor1, color = nombre)) +
