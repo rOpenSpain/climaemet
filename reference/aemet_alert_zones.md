@@ -80,7 +80,7 @@ alert_zones
 
 # Cached during this R session.
 alert_zones2 <- aemet_alert_zones(verbose = TRUE)
-#> ℹ Loading "alert zones" from temporary cache file /tmp/RtmpdJD63m/aemet_alert_zones.gpkg, saved at 2026-12-29 10:10:16 UTC.
+#> ℹ Loading "alert zones" from temporary cache file /tmp/RtmpUdXS5a/aemet_alert_zones.gpkg, saved at 2026-12-30 08:50:51 UTC.
 
 identical(alert_zones, alert_zones2)
 #> [1] TRUE
