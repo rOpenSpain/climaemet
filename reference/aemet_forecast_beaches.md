@@ -87,7 +87,7 @@ forecast_b <- aemet_forecast_beaches(palma_b$ID_PLAYA)
 glimpse(forecast_b)
 #> Rows: 6
 #> Columns: 36
-#> $ elaborado                <dttm> 2026-12-30 05:51:22, 2026-12-30 05:51:22, 20…
+#> $ elaborado                <dttm> 2026-12-30 08:51:21, 2026-12-30 08:51:21, 20…
 #> $ id                       <chr> "0704001", "0704001", "0704001", "0704007", "…
 #> $ localidad                <chr> "07040", "07040", "07040", "07040", "07040", …
 #> $ fecha                    <date> 2026-12-30, 2026-12-31, 2027-01-01, 2026-12-…
@@ -108,18 +108,18 @@ glimpse(forecast_b)
 #> $ oleaje_f2                <int> 310, 310, 320, 310, 320, 320
 #> $ oleaje_descripcion2      <chr> "débil", "débil", "moderado", "débil", "moder…
 #> $ tMaxima_value            <lgl> NA, NA, NA, NA, NA, NA
-#> $ tMaxima_valor1           <int> 18, 17, 16, 18, 17, 16
+#> $ tMaxima_valor1           <int> 18, 17, 16, 18, 17, 17
 #> $ sTermica_value           <lgl> NA, NA, NA, NA, NA, NA
-#> $ sTermica_valor1          <int> 440, 440, 430, 440, 440, 430
+#> $ sTermica_valor1          <int> 440, 440, 430, 440, 440, 440
 #> $ sTermica_descripcion1    <chr> "fresco", "fresco", "muy fresco", "fresco", "…
 #> $ tAgua_value              <lgl> NA, NA, NA, NA, NA, NA
 #> $ tAgua_valor1             <int> 17, 16, 16, 18, 16, 16
 #> $ uvMax_value              <lgl> NA, NA, NA, NA, NA, NA
 #> $ uvMax_valor1             <int> 1, 1, 1, 1, 1, 1
 #> $ tmaxima_value            <lgl> NA, NA, NA, NA, NA, NA
-#> $ tmaxima_valor1           <int> 18, 17, 16, 18, 17, 16
+#> $ tmaxima_valor1           <int> 18, 17, 16, 18, 17, 17
 #> $ stermica_value           <lgl> NA, NA, NA, NA, NA, NA
-#> $ stermica_valor1          <int> 440, 440, 430, 440, 440, 430
+#> $ stermica_valor1          <int> 440, 440, 430, 440, 440, 440
 #> $ stermica_descripcion1    <chr> "fresco", "fresco", "muy fresco", "fresco", "…
 #> $ tagua_value              <lgl> NA, NA, NA, NA, NA, NA
 #> $ tagua_valor1             <int> 17, 16, 16, 18, 16, 16
