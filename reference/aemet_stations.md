@@ -87,7 +87,7 @@ stations
 
 # Cached during this R session.
 stations2 <- aemet_stations(verbose = TRUE)
-#> ℹ Loading "stations" from temporary cache file /tmp/RtmppS5WUC/aemet_stations.rds, saved at 2026-12-30 10:11:35 UTC.
+#> ℹ Loading "stations" from temporary cache file /tmp/RtmpchjCuD/aemet_stations.rds, saved at 2026-12-30 17:27:12 UTC.
 
 identical(stations, stations2)
 #> [1] TRUE
